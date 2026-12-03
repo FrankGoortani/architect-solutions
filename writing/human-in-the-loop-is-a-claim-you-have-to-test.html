@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>“Human in the Loop” Is a Claim You Have to Test</title>
+  <meta name="description" content="When a company says a human reviews every AI output, you have learned that a review step exists, not that it catches anything. Five tests that tell the difference.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html">
+  <meta property="og:title" content="“Human in the Loop” Is a Claim You Have to Test">
+  <meta property="og:description" content="When a company says a human reviews every AI output, you have learned that a review step exists, not that it catches anything. Five tests that tell the difference.">
+  <meta property="og:image" content="https://architect.solutions/assets/og/writing--human-in-the-loop-is-a-claim-you-have-to-test.png">
+  <link rel="canonical" href="https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html">
+  <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html#article",
+    "headline": "“Human in the Loop” Is a Claim You Have to Test",
+    "description": "When a company says a human reviews every AI output, you have learned that a review step exists, not that it catches anything. Five tests that tell the difference.",
+    "url": "https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html",
+    "mainEntityOfPage": "https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html",
+    "datePublished": "2026-11-05T16:49:39-05:00",
+    "dateModified": "2026-12-03T12:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "@id": "https://goortani.com/#person",
+      "name": "Frank Goortani",
+      "url": "https://goortani.com/"
+    },
+    "publisher": {
+      "@id": "https://goortani.com/#person"
+    },
+    "isPartOf": {
+      "@id": "https://architect.solutions/#website"
+    },
+    "sameAs": "https://medium.com/@FrankGoortani/human-in-the-loop-is-a-claim-you-have-to-test-e6dd5ad8eab1",
+    "image": "https://architect.solutions/assets/og/writing--human-in-the-loop-is-a-claim-you-have-to-test.png",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script defer src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo">Frank Goortani</a>
+      <nav>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/writing/" aria-current="true">Writing</a></li>
+          <li><a href="/book/">Book</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero hero--compact">
+      <div class="container">
+        <h1>“Human in the Loop” Is a Claim You Have to Test</h1>
+        <p class="hero-subheadline">In an AI diligence meeting, the phrase is offered as the answer to the risk question. It is usually the start of the question.</p>
+        <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-05">November 5, 2026</time> · Also on <a href="https://medium.com/@FrankGoortani/human-in-the-loop-is-a-claim-you-have-to-test-e6dd5ad8eab1">Medium</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <p><strong>TL;DR:</strong> When a company says its AI is safe because “a human reviews everything,” you have learned that a review step exists on a slide. You have not learned that it catches anything. Research on automation bias says reviewers drift toward agreeing with the machine, and the drift gets worse as the machine gets better. Five tests, listed at the end, separate a control from a ritual. Most can be run in a single meeting.</p>
+        <h2>Why does the phrase carry so much weight?</h2>
+        <p>Ask a founder what happens when the model is wrong and the answer is almost always the same: a person checks the output before it reaches the customer. It is a good answer to give. It is short, it sounds responsible, and it moves the conversation on to growth.</p>
+        <p>It also does real work in the deal. It is the reason the risk section of a memo can say “mitigated.” It is what lets a partner accept an error rate that would otherwise be disqualifying. If the claim is true, the company’s effective error rate is far lower than the model’s. If it is false, the memo is carrying a risk it has not priced.</p>
+        <p>So the claim deserves the same scrutiny as a revenue number. Nobody accepts “we have strong retention” without a cohort table. “We have human review” is a retention claim for your risk: it says something stays in the system, and you should ask to see the table.</p>
+        <h2>What is wrong with a review step that exists?</h2>
+        <p>A review step can exist and do nothing. Four things make that likely.</p>
+        <p><strong>The reviewer agrees by default.</strong> Researchers have studied this for decades under the name automation bias. <a href="https://doi.org/10.1177/0018720810376055">Parasuraman and Manzey’s 2010 review in <em>Human Factors</em></a> describes people over-relying on automated aids, accepting their output without checking it, and notes that the tendency is not removed by training or by telling people to be careful. A Harvard Business School field experiment with recruiters found something less intuitive: recruiters given a <em>higher-quality</em> AI screened candidates less carefully than recruiters given a weaker one. Better output made people stop paying attention. That is a single task and a working paper, so read it as a mechanism, not a benchmark. The mechanism matters for diligence because it means a good model makes the review step weaker, and a company’s best quarter for model quality may be its worst for review quality.</p>
+        <p><strong>The volume defeats the time.</strong> Suppose, as an illustration, that a model produces 2,000 outputs a day and two reviewers are assigned to them. That leaves roughly a minute per item at best, spent on a screen that shows the answer and a button. A reviewer under that load is not verifying. They are scanning for something that looks off, and the failures that matter are the ones that look fine.</p>
+        <p><strong>The interface is built for approval.</strong> If the default action is “accept,” if the source evidence is a click away instead of beside the output, if rejecting takes more steps than approving, then the design has decided the outcome. People follow the path of least effort, and a system that makes agreement cheap will get agreement.</p>
+        <p><strong>The policy is not the system.</strong> Many companies have a written rule that high-impact outputs need review. Far fewer enforce it in code: the output cannot be sent, the action cannot run, until a named person has opened the evidence and signed off. A rule that lives in a document depends on everyone remembering it under deadline pressure. A rule that lives in the workflow does not.</p>
+        <p><a href="https://genai.owasp.org/llm-top-10/">OWASP’s Top 10 for LLM Applications</a> names the underlying issue in its Excessive Agency entry (LLM06): a system given the ability to act, without a matching increase in oversight of what it does. The advice there is to require human approval for high-impact actions, which is the same claim the founder just made. The point for a diligence reader is that the approval has to be built, and the quality of the build is checkable.</p>
+        <h2>Why does a high approval rate prove nothing?</h2>
+        <p>The first number a company will offer is the approval rate: reviewers accept 98% of outputs. They offer it as evidence the model is good.</p>
+        <p>It is equally consistent with a model that is right 98% of the time and with reviewers who click accept on nearly everything. The rate cannot tell those apart. Only a number that comes from outside the review process can, which is why every test below creates one.</p>
+        <p>A related trap is the override count. “Reviewers correct about 1,000 outputs a month” sounds like proof the reviewers are working. It is, but only for the errors they noticed. The errors they missed do not appear in any log, by definition. A review process with a visible correction rate and an unmeasured miss rate is reporting half a ledger.</p>
+        <h2>What do regulators already assume?</h2>
+        <p><a href="https://artificialintelligenceact.eu/article/14/">The EU AI Act’s Article 14</a> requires that high-risk systems be designed so that the people overseeing them can understand the system’s limits, stay aware of the possible tendency to over-rely on its output, correctly interpret it, and decide to override or stop it. That is a regulator writing automation bias into the legal definition of oversight. If a target sells into the EU in a high-risk category, “a human reviews it” is not a sufficient answer even under the text of the law. The oversight has to be effective, and effectiveness is an empirical question.</p>
+        <p>Whether or not the product is in scope, the article is a useful standard. It describes what a real control looks like: informed, able to disagree, and able to stop the process.</p>
+        <h2>What are five tests for a human-review claim?</h2>
+        <p>Run these in order. Each produces evidence the company did not generate for a pitch.</p>
+        <ol>
+          <li><strong>Seeded errors.</strong> Ask: “Have you ever put known-wrong outputs into the review queue and measured how many reviewers caught?” Credible: a catch rate by reviewer and by error type, repeated over time. Bad: “We trust our reviewers,” or never tried.</li>
+          <li><strong>Time per item.</strong> Ask for the distribution of seconds spent per review, not the average. Credible: a long tail on hard items, with a stated minimum time or an evidence-open requirement. Bad: a tight cluster at a few seconds.</li>
+          <li><strong>Enforcement.</strong> Ask: “Show me what happens if a reviewer does nothing.” Credible: the output is blocked until a named person acts, and the system logs who. Bad: a written policy, or “they always do.”</li>
+          <li><strong>Disagreement path.</strong> Ask: “Show me a rejected output and what happened next.” Credible: a recent real example, with the reason captured and fed back into evals. Bad: nobody can find one.</li>
+          <li><strong>Independent ground truth.</strong> Ask: “What is the error rate measured by something other than the reviewers?” Credible: a periodic audit sample, checked blind by someone who did not see the model’s answer first. Bad: the approval rate.</li>
+        </ol>
+        <p>Two notes on using these. First, test 1 is the strongest, and it is cheap: a team that cares can seed a few percent of the queue with known-bad items in a week. A team that has never done it cannot know its catch rate, and that is the finding. Second, tests 3 and 5 are where policy-only controls fall apart. If the answer to test 3 is a policy document, treat the review step as absent when you price the risk, and say so in the memo.</p>
+        <h2>What should you do with the answers?</h2>
+        <p>Treat the outcome as an adjustment to how you read the error rate, not as a pass or fail.</p>
+        <ul>
+          <li>If the company passes all five, give credit. A measured catch rate on seeded errors, combined with an independent audit, is a real control, and it lets you accept more model error than you otherwise would.</li>
+          <li>If it passes some, price the gap. Ask what it costs to close, who owns it, and by when, and put those in the plan.</li>
+          <li>If it passes none, use the model’s own error rate as the working number, because that is what the customer experiences when the reviewers are not catching anything.</li>
+        </ul>
+        <p>The question is not whether to distrust founders. It is that the claim is testable and almost never tested, and the cost of testing is a meeting.</p>
+        <h2>What is the one question to take into the room?</h2>
+        <p>Ask once, plainly: “If the model were wrong on 3% of today’s items, how would we know, and who would find out first?”</p>
+        <p>If the answer starts with a person, ask how many of them, and how many seconds each. If it starts with a dashboard, ask what the dashboard measures independently of the people it is watching. If it starts with “we would hear from customers,” you have found where the control actually lives.</p>
+
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+
+        <p><a href="/writing/">Back to writing</a></p>
+      </div>
+    </section>
+  </main>
+  <script defer src="../assets/js/main.js"></script>
+</body>
+</html>

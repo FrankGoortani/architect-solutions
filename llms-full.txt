@@ -322,6 +322,24 @@ Definition
 
 The idea behind the book: what a CTO hands to AI, what stays human, how to lead a team that works alongside AI agents, and a glossary of the terms.
 
+AI Diligence
+
+### “Cost per Request” Is Not a Unit Cost
+
+An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.
+
+AI Diligence
+
+### “95% Accurate” Is Not a Number Until You Know What Was Counted
+
+An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.
+
+AI Diligence
+
+### “Human in the Loop” Is a Claim You Have to Test
+
+A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
+
 Open Source
 
 ### Your AI Agents Need Rules About Who Decides, Not Another Network
@@ -643,6 +661,338 @@ The tradeoff is context switching. Every serious technical role carries invisibl
 Over time, the question shifted from "can this be done?" to "is this the best operating model for the kind of CTO work I want to do?" For deeper company-building work, focus became the better answer.
 
 The lesson was not that optionality is bad. It was that optionality has a carrying cost, and at some point concentration produces better decisions, stronger teams, and more durable outcomes.
+
+Back to writing
+
+---
+
+# “Cost per Request” Is Not a Unit Cost
+
+URL: https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html
+
+# “Cost per Request” Is Not a Unit Cost
+
+An AI company’s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.
+
+By Frank Goortani · November 27, 2026 · Also on Medium
+
+TL;DR: A “cost per request” figure measures one call to a model. Customers pay for finished work, and finished work takes several calls, some reruns, some human review, and some rejections. Ask for the cost of one accepted outcome. The figures below are illustrative, and the gap between the two numbers is the point.
+
+An AI company shows you a slide: “Inference cost: $0.02 per request. Gross margin: 78%.” The number is probably true. It is also probably not the number your model needs.
+
+I have shipped production AI long enough to know where the slide and the invoice part ways. The slide counts one call. The business runs on a different unit, and the distance between the two is where margin goes missing.
+
+## What is the unit the customer pays for?
+
+Start there, because everything else follows from it. A customer does not buy a model call. They buy a reviewed document, a resolved ticket, a completed decision. Call that the outcome.
+
+An outcome is usually not one call. A typical production flow retrieves source material, ranks it, drafts an answer, checks the answer with a second pass, and sometimes tries again. The architecture essay I published on architect.solutions describes this shape: a router, specialists and a validator, each easier to evaluate and cheaper to run than one giant prompt, at the price of more moving parts. More moving parts means more calls per outcome.
+
+So the first question is not “what does a request cost?” It is “how many requests does one outcome take, on average and at the 95th percentile?”
+
+## What does one accepted outcome cost?
+
+Here is a worked example. The numbers are illustrative, not from any company.
+
+- One model call costs $0.02.
+
+- One outcome takes 4 calls: retrieve and rank, draft, validate, format. That is $0.08.
+
+- 15% of outcomes need a rerun because the validator rejects the draft. Cost so far: about $0.092.
+
+- 20% of outcomes go to a person for review. A review takes 3 minutes, and the reviewer costs $40 an hour fully loaded. That is $2.00 per review, or $0.40 averaged across all outcomes.
+
+- 10% of outcomes are rejected after review and never delivered. The company paid for them and earned nothing.
+
+Total cost per outcome attempted: about $0.49. Divide by the 90% that are accepted, and the cost per accepted outcome is about $0.55.
+
+The slide said $0.02. The business spends $0.55. That is 27 times more, and nearly all of the difference is not model cost at all. It is human review and rejected work.
+
+Notice what this does to the margin story. If the company charges $1.00 per outcome, the slide implies 98% margin on inference. The unit view says 45% before anything else is counted. Both are arithmetically honest. Only one belongs in your model.
+
+## Why does the number move after you invest?
+
+Three things make the unit cost unstable, and each is checkable.
+
+Usage is not uniform. Averages hide concentration. If a small share of customers or documents drive most of the calls, the average cost per outcome understates what the heaviest accounts cost. OWASP lists this class of problem as LLM10, Unbounded Consumption: cost that scales with usage in ways nobody capped. Its own examples include attackers running up a provider’s bill, but ordinary heavy users do the same thing more slowly, and nobody had to attack anything.
+
+Input size is not constant. Longer documents mean more text in every call, and retrieval systems often respond by pulling in more passages. Cost per outcome can rise faster than volume.
+
+The human share is a policy, not a constant. The 20% review rate above is a choice. If accuracy drops, it rises. If the company lowers it to protect margin, the error rate that reaches customers rises with it. One number is traded against the other, and the slide shows neither.
+
+Chapter 18 of my book puts the check in one line: does the cost model hold at ten times current usage? A company that has modeled only the model-call price cannot answer it.
+
+## Why is this now a disclosure question, not just a margin question?
+
+Regulators are paying attention to what companies say about AI. In late October 2026 the SEC’s enforcement director said in press interviews that the agency will act on public companies’ AI disclosures that fall short, as reported in a Debevoise client note. The same note advises reviewing statements that downplay the financial and strategic resources AI actually consumes, a pattern its authors call “AI hushing.”
+
+This is not legal advice, and a private company’s pitch deck is not a filing. But an investor who carries a cost figure into a memo is repeating it. If the figure counts one call and the business runs on several calls plus a reviewer, the memo inherits the gap.
+
+## What should you ask the company?
+
+Use these with the company’s technical lead and finance lead in the same room. Compare the answers against each other.
+
+- What is the unit the customer pays for, and how many model calls does one take? Credible: a number, with the average and the 95th percentile. Red flag: “It depends,” or the answer is one call.
+
+- What fraction of outcomes are rerun, escalated to a person, or discarded? Credible: three separate percentages, tracked weekly. Red flag: only an “accuracy” figure.
+
+- What does a human review cost per outcome, and who is counted? Credible: loaded labor cost, including managers and tooling. Red flag: reviewers are listed as support or operations, outside cost of revenue.
+
+- What is cost per accepted outcome, trended for the last six months? Credible: a chart, with the definition of “accepted” written down. Red flag: a single number for today.
+
+- Show cost per outcome for your top 10 accounts and your median account. Credible: both, with the spread explained. Red flag: only the blended average.
+
+- What happens to cost if input size doubles? If volume grows 10x? Credible: a model that was built before the meeting. Red flag: a promise that prices are falling.
+
+- Is there a spend cap per account, and what happens when it is hit? Credible: yes, enforced in the system, with an owner. Red flag: a policy in a document.
+
+- Which model or vendor do these numbers assume, and what changes if it is swapped? Credible: named model, tested fallback, measured delta. Red flag: “We are model agnostic.”
+
+The red flags are the useful part. Each one is an answer someone gave without having measured. That is a finding about the company’s measurement discipline, whatever the number turns out to be.
+
+## What should you do with the answer?
+
+You have three options, and the right one depends on what you were told.
+
+- Restate the margin. If the company can supply cost per accepted outcome, rebuild the gross margin from it and note the difference in the memo.
+
+- Name it as a risk. If they cannot, say so in the memo: unit cost is not yet measured, margin is unverified, and here is the plan to measure it before the next round.
+
+- Ask for a sample you pick. Choose twenty real outcomes from last month. Ask for the full call count, review time and final status of each. A company that runs production well can produce this in a day. One that cannot has told you something.
+
+The same test works on your own portfolio. Ask each company the first question on the list. The answer takes thirty seconds and tells you whether finance and engineering share a definition of a unit.
+
+## What is the takeaway?
+
+A good AI company can tell you what one finished piece of work costs, what share of its cost is people, and how that changes with volume. A struggling one can tell you what a model call costs. Both are being truthful. Only one has found out what its business actually sells.
+
+I have written elsewhere about measuring accuracy on a labelled set and about testing human review. Cost deserves the same rigor: define the unit, measure it, and be suspicious of any figure that does not say what it counted.
+
+All numbers in the worked example are illustrative. This article is not legal or investment advice.
+
+Sources
+
+- OWASP Top 10 for LLM Applications 2025, LLM10: Unbounded Consumption
+
+- Debevoise, SEC Enforcement Director Signals Continued Scrutiny of Corporate AI Disclosures (November 2026)
+
+- Production LLM Systems: What CTOs Need to Know, Frank Goortani
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# “95% Accurate” Is Not a Number Until You Know What Was Counted
+
+URL: https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html
+
+# “95% Accurate” Is Not a Number Until You Know What Was Counted
+
+An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work. Ask for them in that order.
+
+By Frank Goortani · November 12, 2026 · Also on Medium
+
+TL;DR: An accuracy percentage is the output of five decisions that the slide does not show. Two products can both say “95%” and differ by an order of magnitude in how often they hurt a customer. Ask what was counted, on what data, against what definition of “correct”, what the misses cost, and whether the system or a person did the work. In the one public enforcement case I know of that turned on this exact figure, the missing answer to the last question was the whole problem.
+
+## Why is “95% accurate” not yet a number?
+
+A number you can put in an investment memo has a unit, a population and a method. “95% accurate” has none of them. It is the end of a calculation, and you are being shown only the end.
+
+Here is a deliberately simple illustration. A team builds a system that sorts incoming requests into “routine” and “needs attention.” In their test set, 94 of every 100 requests are routine. A system that labels everything “routine” scores 94% and has never caught a single problem. A system that catches half the real problems and gets a few routine ones wrong could score 95%. The headline figure is nearly the same. The business outcomes are opposite.
+
+The figures in that example are made up to show the arithmetic. The mechanism is not. Whenever one outcome dominates the data, plain accuracy rewards the system for ignoring the rare cases, and the rare cases are usually the ones the product exists to handle.
+
+## What did the one public enforcement case show?
+
+In January 2025 the US Securities and Exchange Commission settled with Presto Automation, a restaurant-technology company, over statements about its voice AI product for drive-through ordering. As reported by law-firm summaries of the order ( Ropes & Gray, D&O Diary), the SEC found that investors were told the product ran at 95%-plus accuracy without being told that humans were completing a large share of the orders, and that the underlying speech technology belonged to a third party. The order was a cease-and-desist with no civil penalty, citing the company’s financial condition and cooperation.
+
+I am not offering a legal opinion, and I would read the order itself rather than my summary. The point for an investor is structural. The percentage may have been computed honestly on some data. What failed was the missing context around it: what did the system do by itself, and what did people do? That is the fifth question below, and it is the one a slide almost never answers.
+
+## What are the five questions behind the number?
+
+I think of a production AI system the way I think of any system I have to run: before you trust a result, you ask how it was produced. These five questions come from years of shipping production AI and sitting on the receiving end of other people’s metrics. They are also a sharper version of a question I put to every team before they build: “How do we know an answer is good, and what score means ready?”
+
+### 1. What is the denominator?
+
+Accuracy of what, out of what? Per request, per document, per field, per conversation, per day? A system that extracts twenty fields from a form can be 98% accurate per field and still get one form in three wrong somewhere, because the errors add up across fields. Ask for the figure at the unit the customer experiences, not at the unit that looks best.
+
+### 2. What was the test set, and could the system have seen it?
+
+Three things to ask. How many examples, and who chose them? Were they sampled from real production traffic, or written by the team? And could the model have seen them during training or tuning?
+
+That last problem has a name: contamination, or benchmark leakage. When test questions leak into the data a model learned from, a high score reflects memory rather than ability. Public commentary on leaderboard gaming and contamination is extensive and uneven in quality, so I would not quote any single percentage, but the direction is clear and the diligence question is cheap: was the evaluation set held out from everything the system was built or tuned on, and by whom was that verified?
+
+A credible answer names how the set was frozen, when, and that it is refreshed from recent real traffic. A weak answer is “we use the standard benchmark.”
+
+### 3. What counted as “correct”?
+
+Who decided, and when? The most common quiet inflation is a definition of success that was adjusted after seeing the results: partial answers counted as right, “close enough” counted as right, or the grader being another model with no human spot check. Ask for ten examples the team counted as correct and ten they counted as wrong, chosen by you, not them. Read them. In an hour you will know whether the definition matches what a customer would call correct.
+
+### 4. What do the misses cost?
+
+Five percent wrong is a statement about frequency. It says nothing about severity. A wrong product recommendation and a wrong approval of a transaction are both “errors” in the same column. Ask the team to split the misses into categories and say which are cheap, which are expensive and which are irreversible. Then ask what the system does when it is unsure: does it stop, flag, or guess? A system with a clear low-confidence path can be less accurate overall and far safer to own.
+
+### 5. Who did the work?
+
+This is the Presto question. For each result in the accuracy figure: did the software produce it, did a person correct it before it was counted, or did a person produce it entirely? Real products often have people in the loop, and that is fine. It becomes a diligence finding when the percentage is presented as the system’s and the people are absent from the story, because the economics of a system that needs a person for one request in three are not the economics of software.
+
+Ask for two figures side by side: the rate at which the system’s first output was accepted unchanged, and the rate after any human correction. The gap between them is the human cost of the product, and it should be in the cost model.
+
+## What is a usable version of this list?
+
+Use this as a one-page question bank in the meeting. The red-flag lines are what make a pitch hard to hand-wave.
+
+What is counted, at what unit?
+
+- Credible: “Per customer task, 4,000 tasks, sampled from last quarter’s production traffic.”
+
+- Red flag: “It’s accurate across our benchmark.”
+
+Was the test set held out?
+
+- Credible: “Frozen on a date, never used for tuning, refreshed monthly. Here is the process.”
+
+- Red flag: “We use the standard public benchmark.”
+
+Who defined “correct”?
+
+- Credible: “Written down before testing; graded by two reviewers; disagreements logged.”
+
+- Red flag: “The model grades itself.” / “Mostly right counts.”
+
+What do the misses cost?
+
+- Credible: “Here are the four miss types, ranked by severity, and what each triggers.”
+
+- Red flag: “Errors are minor and rare.”
+
+What happens when it is unsure?
+
+- Credible: “Below a threshold it routes to review. Here is the volume that routes.”
+
+- Red flag: “It always gives an answer.”
+
+Who did the work?
+
+- Credible: “First-pass acceptance is 81%. After human correction 96%. Both are in our cost model.”
+
+- Red flag: A single figure and no mention of review.
+
+Does the figure hold over time?
+
+- Credible: “Re-measured weekly on fresh samples; here is the trend.”
+
+- Red flag: “We measured it at launch.”
+
+Three more are worth asking if the first answers are good. What was the figure on the first version, so you can see how fast it improves? What changed when it dropped, if it ever did? And what is the figure on the worst customer segment, rather than the average?
+
+## What should you do with the answers?
+
+Do not turn this into a pass or fail. Turn it into three outputs for the memo.
+
+1. A restated figure. Replace “95% accurate” with the number at the customer’s unit, on held-out recent data, with the human share stated. It will usually be lower. The question is whether it is high enough for the product’s economics.
+
+2. A named risk. If the definition of “correct” was loose, or the human share was undisclosed, that is a finding about how the team reports, not only about the product. How a team handles a hard question about its own number is the best evidence you will get about how it will handle a hard question from a customer.
+
+3. An ask. If the team cannot answer, the request is concrete: re-run the evaluation on a frozen sample you pick, with the split between system and human output shown. A team that has built a real evaluation can do that in days. A team that cannot has told you something.
+
+## The takeaway
+
+An accuracy figure is a conclusion, and a conclusion is only as good as the method that produced it. The practical habit is to stop asking “how accurate is it?” and start asking “what did you count, and who did the work?” Both questions have answers. The cost of asking them is one meeting. The cost of skipping them is a memo that repeats someone else’s number as if it were your own finding.
+
+An open question for readers who have sat on both sides of this table: which of the five questions do founders find hardest to answer, and which do investors most often forget to ask?
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# “Human in the Loop” Is a Claim You Have to Test
+
+URL: https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html
+
+# “Human in the Loop” Is a Claim You Have to Test
+
+In an AI diligence meeting, the phrase is offered as the answer to the risk question. It is usually the start of the question.
+
+By Frank Goortani · November 5, 2026 · Also on Medium
+
+TL;DR: When a company says its AI is safe because “a human reviews everything,” you have learned that a review step exists on a slide. You have not learned that it catches anything. Research on automation bias says reviewers drift toward agreeing with the machine, and the drift gets worse as the machine gets better. Five tests, listed at the end, separate a control from a ritual. Most can be run in a single meeting.
+
+## Why does the phrase carry so much weight?
+
+Ask a founder what happens when the model is wrong and the answer is almost always the same: a person checks the output before it reaches the customer. It is a good answer to give. It is short, it sounds responsible, and it moves the conversation on to growth.
+
+It also does real work in the deal. It is the reason the risk section of a memo can say “mitigated.” It is what lets a partner accept an error rate that would otherwise be disqualifying. If the claim is true, the company’s effective error rate is far lower than the model’s. If it is false, the memo is carrying a risk it has not priced.
+
+So the claim deserves the same scrutiny as a revenue number. Nobody accepts “we have strong retention” without a cohort table. “We have human review” is a retention claim for your risk: it says something stays in the system, and you should ask to see the table.
+
+## What is wrong with a review step that exists?
+
+A review step can exist and do nothing. Four things make that likely.
+
+The reviewer agrees by default. Researchers have studied this for decades under the name automation bias. Parasuraman and Manzey’s 2010 review in Human Factors describes people over-relying on automated aids, accepting their output without checking it, and notes that the tendency is not removed by training or by telling people to be careful. A Harvard Business School field experiment with recruiters found something less intuitive: recruiters given a higher-quality AI screened candidates less carefully than recruiters given a weaker one. Better output made people stop paying attention. That is a single task and a working paper, so read it as a mechanism, not a benchmark. The mechanism matters for diligence because it means a good model makes the review step weaker, and a company’s best quarter for model quality may be its worst for review quality.
+
+The volume defeats the time. Suppose, as an illustration, that a model produces 2,000 outputs a day and two reviewers are assigned to them. That leaves roughly a minute per item at best, spent on a screen that shows the answer and a button. A reviewer under that load is not verifying. They are scanning for something that looks off, and the failures that matter are the ones that look fine.
+
+The interface is built for approval. If the default action is “accept,” if the source evidence is a click away instead of beside the output, if rejecting takes more steps than approving, then the design has decided the outcome. People follow the path of least effort, and a system that makes agreement cheap will get agreement.
+
+The policy is not the system. Many companies have a written rule that high-impact outputs need review. Far fewer enforce it in code: the output cannot be sent, the action cannot run, until a named person has opened the evidence and signed off. A rule that lives in a document depends on everyone remembering it under deadline pressure. A rule that lives in the workflow does not.
+
+OWASP’s Top 10 for LLM Applications names the underlying issue in its Excessive Agency entry (LLM06): a system given the ability to act, without a matching increase in oversight of what it does. The advice there is to require human approval for high-impact actions, which is the same claim the founder just made. The point for a diligence reader is that the approval has to be built, and the quality of the build is checkable.
+
+## Why does a high approval rate prove nothing?
+
+The first number a company will offer is the approval rate: reviewers accept 98% of outputs. They offer it as evidence the model is good.
+
+It is equally consistent with a model that is right 98% of the time and with reviewers who click accept on nearly everything. The rate cannot tell those apart. Only a number that comes from outside the review process can, which is why every test below creates one.
+
+A related trap is the override count. “Reviewers correct about 1,000 outputs a month” sounds like proof the reviewers are working. It is, but only for the errors they noticed. The errors they missed do not appear in any log, by definition. A review process with a visible correction rate and an unmeasured miss rate is reporting half a ledger.
+
+## What do regulators already assume?
+
+The EU AI Act’s Article 14 requires that high-risk systems be designed so that the people overseeing them can understand the system’s limits, stay aware of the possible tendency to over-rely on its output, correctly interpret it, and decide to override or stop it. That is a regulator writing automation bias into the legal definition of oversight. If a target sells into the EU in a high-risk category, “a human reviews it” is not a sufficient answer even under the text of the law. The oversight has to be effective, and effectiveness is an empirical question.
+
+Whether or not the product is in scope, the article is a useful standard. It describes what a real control looks like: informed, able to disagree, and able to stop the process.
+
+## What are five tests for a human-review claim?
+
+Run these in order. Each produces evidence the company did not generate for a pitch.
+
+- Seeded errors. Ask: “Have you ever put known-wrong outputs into the review queue and measured how many reviewers caught?” Credible: a catch rate by reviewer and by error type, repeated over time. Bad: “We trust our reviewers,” or never tried.
+
+- Time per item. Ask for the distribution of seconds spent per review, not the average. Credible: a long tail on hard items, with a stated minimum time or an evidence-open requirement. Bad: a tight cluster at a few seconds.
+
+- Enforcement. Ask: “Show me what happens if a reviewer does nothing.” Credible: the output is blocked until a named person acts, and the system logs who. Bad: a written policy, or “they always do.”
+
+- Disagreement path. Ask: “Show me a rejected output and what happened next.” Credible: a recent real example, with the reason captured and fed back into evals. Bad: nobody can find one.
+
+- Independent ground truth. Ask: “What is the error rate measured by something other than the reviewers?” Credible: a periodic audit sample, checked blind by someone who did not see the model’s answer first. Bad: the approval rate.
+
+Two notes on using these. First, test 1 is the strongest, and it is cheap: a team that cares can seed a few percent of the queue with known-bad items in a week. A team that has never done it cannot know its catch rate, and that is the finding. Second, tests 3 and 5 are where policy-only controls fall apart. If the answer to test 3 is a policy document, treat the review step as absent when you price the risk, and say so in the memo.
+
+## What should you do with the answers?
+
+Treat the outcome as an adjustment to how you read the error rate, not as a pass or fail.
+
+- If the company passes all five, give credit. A measured catch rate on seeded errors, combined with an independent audit, is a real control, and it lets you accept more model error than you otherwise would.
+
+- If it passes some, price the gap. Ask what it costs to close, who owns it, and by when, and put those in the plan.
+
+- If it passes none, use the model’s own error rate as the working number, because that is what the customer experiences when the reviewers are not catching anything.
+
+The question is not whether to distrust founders. It is that the claim is testable and almost never tested, and the cost of testing is a meeting.
+
+## What is the one question to take into the room?
+
+Ask once, plainly: “If the model were wrong on 3% of today’s items, how would we know, and who would find out first?”
+
+If the answer starts with a person, ask how many of them, and how many seconds each. If it starts with a dashboard, ask what the dashboard measures independently of the people it is watching. If it starts with “we would hear from customers,” you have found where the control actually lives.
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
 
 Back to writing
 

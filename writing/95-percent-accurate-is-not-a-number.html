@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>“95% Accurate” Is Not a Number Until You Know What Was Counted</title>
+  <meta name="description" content="An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html">
+  <meta property="og:title" content="“95% Accurate” Is Not a Number Until You Know What Was Counted">
+  <meta property="og:description" content="An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.">
+  <meta property="og:image" content="https://architect.solutions/assets/og/writing--95-percent-accurate-is-not-a-number.png">
+  <link rel="canonical" href="https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html">
+  <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html#article",
+    "headline": "“95% Accurate” Is Not a Number Until You Know What Was Counted",
+    "description": "An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.",
+    "url": "https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html",
+    "mainEntityOfPage": "https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html",
+    "datePublished": "2026-11-12T15:44:05-05:00",
+    "dateModified": "2026-12-03T12:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "@id": "https://goortani.com/#person",
+      "name": "Frank Goortani",
+      "url": "https://goortani.com/"
+    },
+    "publisher": {
+      "@id": "https://goortani.com/#person"
+    },
+    "isPartOf": {
+      "@id": "https://architect.solutions/#website"
+    },
+    "sameAs": "https://medium.com/@FrankGoortani/95-accurate-is-not-a-number-until-you-know-what-was-counted-d237a04e59e4",
+    "image": "https://architect.solutions/assets/og/writing--95-percent-accurate-is-not-a-number.png",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script defer src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo">Frank Goortani</a>
+      <nav>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/writing/" aria-current="true">Writing</a></li>
+          <li><a href="/book/">Book</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero hero--compact">
+      <div class="container">
+        <h1>“95% Accurate” Is Not a Number Until You Know What Was Counted</h1>
+        <p class="hero-subheadline">An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work. Ask for them in that order.</p>
+        <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-12">November 12, 2026</time> · Also on <a href="https://medium.com/@FrankGoortani/95-accurate-is-not-a-number-until-you-know-what-was-counted-d237a04e59e4">Medium</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <p><strong>TL;DR:</strong> An accuracy percentage is the output of five decisions that the slide does not show. Two products can both say “95%” and differ by an order of magnitude in how often they hurt a customer. Ask what was counted, on what data, against what definition of “correct”, what the misses cost, and whether the system or a person did the work. In the one public enforcement case I know of that turned on this exact figure, the missing answer to the last question was the whole problem.</p>
+        <h2>Why is “95% accurate” not yet a number?</h2>
+        <p>A number you can put in an investment memo has a unit, a population and a method. “95% accurate” has none of them. It is the end of a calculation, and you are being shown only the end.</p>
+        <p>Here is a deliberately simple illustration. A team builds a system that sorts incoming requests into “routine” and “needs attention.” In their test set, 94 of every 100 requests are routine. A system that labels everything “routine” scores 94% and has never caught a single problem. A system that catches half the real problems and gets a few routine ones wrong could score 95%. The headline figure is nearly the same. The business outcomes are opposite.</p>
+        <p>The figures in that example are made up to show the arithmetic. The mechanism is not. Whenever one outcome dominates the data, plain accuracy rewards the system for ignoring the rare cases, and the rare cases are usually the ones the product exists to handle.</p>
+        <h2>What did the one public enforcement case show?</h2>
+        <p>In January 2025 the US Securities and Exchange Commission settled with Presto Automation, a restaurant-technology company, over statements about its voice AI product for drive-through ordering. As reported by law-firm summaries of the order (<a href="https://www.ropesgray.com/en/insights/alerts/2025/01/ai-washing-enforcement-in-the-final-days-of-the-gensler-administration">Ropes &amp; Gray</a>, <a href="https://www.dandodiary.com/2025/01/articles/artificial-intelligence/sec-files-ai-washing-enforcement-action-against-restaurant-technology-company/">D&amp;O Diary</a>), the SEC found that investors were told the product ran at 95%-plus accuracy without being told that humans were completing a large share of the orders, and that the underlying speech technology belonged to a third party. The order was a cease-and-desist with no civil penalty, citing the company’s financial condition and cooperation.</p>
+        <p>I am not offering a legal opinion, and I would read the order itself rather than my summary. The point for an investor is structural. The percentage may have been computed honestly on some data. What failed was the missing context around it: <em>what did the system do by itself, and what did people do?</em> That is the fifth question below, and it is the one a slide almost never answers.</p>
+        <h2>What are the five questions behind the number?</h2>
+        <p>I think of a production AI system the way I think of any system I have to run: before you trust a result, you ask how it was produced. These five questions come from years of shipping production AI and sitting on the receiving end of other people’s metrics. They are also a sharper version of a question I put to every team before they build: “How do we know an answer is good, and what score means ready?”</p>
+        <h3>1. What is the denominator?</h3>
+        <p>Accuracy of what, out of what? Per request, per document, per field, per conversation, per day? A system that extracts twenty fields from a form can be 98% accurate per field and still get one form in three wrong somewhere, because the errors add up across fields. Ask for the figure at the unit the customer experiences, not at the unit that looks best.</p>
+        <h3>2. What was the test set, and could the system have seen it?</h3>
+        <p>Three things to ask. How many examples, and who chose them? Were they sampled from real production traffic, or written by the team? And could the model have seen them during training or tuning?</p>
+        <p>That last problem has a name: contamination, or benchmark leakage. When test questions leak into the data a model learned from, a high score reflects memory rather than ability. Public commentary on leaderboard gaming and contamination is extensive and uneven in quality, so I would not quote any single percentage, but the direction is clear and the diligence question is cheap: <em>was the evaluation set held out from everything the system was built or tuned on, and by whom was that verified?</em></p>
+        <p>A credible answer names how the set was frozen, when, and that it is refreshed from recent real traffic. A weak answer is “we use the standard benchmark.”</p>
+        <h3>3. What counted as “correct”?</h3>
+        <p>Who decided, and when? The most common quiet inflation is a definition of success that was adjusted after seeing the results: partial answers counted as right, “close enough” counted as right, or the grader being another model with no human spot check. Ask for ten examples the team counted as correct and ten they counted as wrong, chosen by you, not them. Read them. In an hour you will know whether the definition matches what a customer would call correct.</p>
+        <h3>4. What do the misses cost?</h3>
+        <p>Five percent wrong is a statement about frequency. It says nothing about severity. A wrong product recommendation and a wrong approval of a transaction are both “errors” in the same column. Ask the team to split the misses into categories and say which are cheap, which are expensive and which are irreversible. Then ask what the system does when it is unsure: does it stop, flag, or guess? A system with a clear low-confidence path can be less accurate overall and far safer to own.</p>
+        <h3>5. Who did the work?</h3>
+        <p>This is the Presto question. For each result in the accuracy figure: did the software produce it, did a person correct it before it was counted, or did a person produce it entirely? Real products often have people in the loop, and that is fine. It becomes a diligence finding when the percentage is presented as the system’s and the people are absent from the story, because the economics of a system that needs a person for one request in three are not the economics of software.</p>
+        <p>Ask for two figures side by side: the rate at which the system’s first output was accepted unchanged, and the rate after any human correction. The gap between them is the human cost of the product, and it should be in the cost model.</p>
+        <h2>What is a usable version of this list?</h2>
+        <p>Use this as a one-page question bank in the meeting. The red-flag lines are what make a pitch hard to hand-wave.</p>
+        <p><strong>What is counted, at what unit?</strong></p>
+        <ul>
+          <li>Credible: “Per customer task, 4,000 tasks, sampled from last quarter’s production traffic.”</li>
+          <li>Red flag: “It’s accurate across our benchmark.”</li>
+        </ul>
+        <p><strong>Was the test set held out?</strong></p>
+        <ul>
+          <li>Credible: “Frozen on a date, never used for tuning, refreshed monthly. Here is the process.”</li>
+          <li>Red flag: “We use the standard public benchmark.”</li>
+        </ul>
+        <p><strong>Who defined “correct”?</strong></p>
+        <ul>
+          <li>Credible: “Written down before testing; graded by two reviewers; disagreements logged.”</li>
+          <li>Red flag: “The model grades itself.” / “Mostly right counts.”</li>
+        </ul>
+        <p><strong>What do the misses cost?</strong></p>
+        <ul>
+          <li>Credible: “Here are the four miss types, ranked by severity, and what each triggers.”</li>
+          <li>Red flag: “Errors are minor and rare.”</li>
+        </ul>
+        <p><strong>What happens when it is unsure?</strong></p>
+        <ul>
+          <li>Credible: “Below a threshold it routes to review. Here is the volume that routes.”</li>
+          <li>Red flag: “It always gives an answer.”</li>
+        </ul>
+        <p><strong>Who did the work?</strong></p>
+        <ul>
+          <li>Credible: “First-pass acceptance is 81%. After human correction 96%. Both are in our cost model.”</li>
+          <li>Red flag: A single figure and no mention of review.</li>
+        </ul>
+        <p><strong>Does the figure hold over time?</strong></p>
+        <ul>
+          <li>Credible: “Re-measured weekly on fresh samples; here is the trend.”</li>
+          <li>Red flag: “We measured it at launch.”</li>
+        </ul>
+        <p>Three more are worth asking if the first answers are good. What was the figure on the first version, so you can see how fast it improves? What changed when it dropped, if it ever did? And what is the figure on the worst customer segment, rather than the average?</p>
+        <h2>What should you do with the answers?</h2>
+        <p>Do not turn this into a pass or fail. Turn it into three outputs for the memo.</p>
+        <p>1. <strong>A restated figure.</strong> Replace “95% accurate” with the number at the customer’s unit, on held-out recent data, with the human share stated. It will usually be lower. The question is whether it is high enough for the product’s economics.</p>
+        <p>2. <strong>A named risk.</strong> If the definition of “correct” was loose, or the human share was undisclosed, that is a finding about how the team reports, not only about the product. How a team handles a hard question about its own number is the best evidence you will get about how it will handle a hard question from a customer.</p>
+        <p>3. <strong>An ask.</strong> If the team cannot answer, the request is concrete: re-run the evaluation on a frozen sample you pick, with the split between system and human output shown. A team that has built a real evaluation can do that in days. A team that cannot has told you something.</p>
+        <h2>The takeaway</h2>
+        <p>An accuracy figure is a conclusion, and a conclusion is only as good as the method that produced it. The practical habit is to stop asking “how accurate is it?” and start asking “what did you count, and who did the work?” Both questions have answers. The cost of asking them is one meeting. The cost of skipping them is a memo that repeats someone else’s number as if it were your own finding.</p>
+        <p>An open question for readers who have sat on both sides of this table: which of the five questions do founders find hardest to answer, and which do investors most often forget to ask?</p>
+
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+
+        <p><a href="/writing/">Back to writing</a></p>
+      </div>
+    </section>
+  </main>
+  <script defer src="../assets/js/main.js"></script>
+</body>
+</html>

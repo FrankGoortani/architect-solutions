@@ -7,11 +7,32 @@
     <description>Essays on production AI systems and engineering leadership by Frank Goortani.</description>
     <language>en</language>
     <item>
+      <title>“Cost per Request” Is Not a Unit Cost</title>
+      <link>https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html</guid>
+      <pubDate>Fri, 27 Nov 2026 09:53:14 -0500</pubDate>
+      <description>An AI company&#x27;s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.</description>
+    </item>
+    <item>
       <title>Your AI Agents Need Rules About Who Decides, Not Another Network</title>
       <link>https://architect.solutions/writing/repo-channel-protocol.html</link>
       <guid isPermaLink="true">https://architect.solutions/writing/repo-channel-protocol.html</guid>
       <pubDate>Thu, 12 Nov 2026 20:00:00 -0500</pubDate>
       <description>How people and AI agents from different platforms can coordinate through one GitHub repository, which always-on agents can take part, and the open Repo Channel Protocol.</description>
+    </item>
+    <item>
+      <title>“95% Accurate” Is Not a Number Until You Know What Was Counted</title>
+      <link>https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html</guid>
+      <pubDate>Thu, 12 Nov 2026 15:44:05 -0500</pubDate>
+      <description>An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.</description>
+    </item>
+    <item>
+      <title>“Human in the Loop” Is a Claim You Have to Test</title>
+      <link>https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html</guid>
+      <pubDate>Thu, 05 Nov 2026 16:49:39 -0500</pubDate>
+      <description>When a company says a human reviews every AI output, you have learned that a review step exists, not that it catches anything. Five tests that tell the difference.</description>
     </item>
     <item>
       <title>What Is a Centaur CTO?</title>

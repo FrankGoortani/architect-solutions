@@ -10,6 +10,10 @@ Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused
 - [The Centaur CTO](https://architect.solutions/book/): Book overview, author, and launch updates.
 - [What is a Centaur CTO?](https://architect.solutions/centaur-cto/): Definition, origin (Kasparov's advanced chess), centaur vs. cyborg, what to delegate to AI and what to keep.
 - [Writing](https://architect.solutions/writing/): Articles and essays on AI engineering and CTO leadership.
+- ["Cost per Request" Is Not a Unit Cost](https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html): AI unit economics measured per accepted outcome, not per model call.
+- ["95% Accurate" Is Not a Number Until You Know What Was Counted](https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html): five questions behind an AI accuracy claim.
+- ["Human in the Loop" Is a Claim You Have to Test](https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html): five tests for whether human review of AI output catches anything.
+- [Your AI Agents Need Rules About Who Decides, Not Another Network](https://architect.solutions/writing/repo-channel-protocol.html): the open Repo Channel Protocol.
 
 ## Book
 

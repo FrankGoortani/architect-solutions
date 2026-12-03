@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>“Cost per Request” Is Not a Unit Cost</title>
+  <meta name="description" content="An AI company&#x27;s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html">
+  <meta property="og:title" content="“Cost per Request” Is Not a Unit Cost">
+  <meta property="og:description" content="An AI company&#x27;s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.">
+  <meta property="og:image" content="https://architect.solutions/assets/og/writing--cost-per-request-is-not-a-unit-cost.png">
+  <link rel="canonical" href="https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html">
+  <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html#article",
+    "headline": "“Cost per Request” Is Not a Unit Cost",
+    "description": "An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.",
+    "url": "https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html",
+    "mainEntityOfPage": "https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html",
+    "datePublished": "2026-11-27T09:53:14-05:00",
+    "dateModified": "2026-12-03T12:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "@id": "https://goortani.com/#person",
+      "name": "Frank Goortani",
+      "url": "https://goortani.com/"
+    },
+    "publisher": {
+      "@id": "https://goortani.com/#person"
+    },
+    "isPartOf": {
+      "@id": "https://architect.solutions/#website"
+    },
+    "sameAs": "https://medium.com/@FrankGoortani/cost-per-request-is-not-a-unit-cost-17975684ae3d",
+    "image": "https://architect.solutions/assets/og/writing--cost-per-request-is-not-a-unit-cost.png",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script defer src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo">Frank Goortani</a>
+      <nav>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/writing/" aria-current="true">Writing</a></li>
+          <li><a href="/book/">Book</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero hero--compact">
+      <div class="container">
+        <h1>“Cost per Request” Is Not a Unit Cost</h1>
+        <p class="hero-subheadline">An AI company’s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.</p>
+        <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-27">November 27, 2026</time> · Also on <a href="https://medium.com/@FrankGoortani/cost-per-request-is-not-a-unit-cost-17975684ae3d">Medium</a></p>
+      </div>
+    </section>
+    <section>
+      <div class="container prose">
+        <p><strong>TL;DR:</strong> A “cost per request” figure measures one call to a model. Customers pay for finished work, and finished work takes several calls, some reruns, some human review, and some rejections. Ask for the cost of one <em>accepted outcome</em>. The figures below are illustrative, and the gap between the two numbers is the point.</p>
+        <p>An AI company shows you a slide: “Inference cost: $0.02 per request. Gross margin: 78%.” The number is probably true. It is also probably not the number your model needs.</p>
+        <p>I have shipped production AI long enough to know where the slide and the invoice part ways. The slide counts one call. The business runs on a different unit, and the distance between the two is where margin goes missing.</p>
+        <h2>What is the unit the customer pays for?</h2>
+        <p>Start there, because everything else follows from it. A customer does not buy a model call. They buy a reviewed document, a resolved ticket, a completed decision. Call that the <em>outcome</em>.</p>
+        <p>An outcome is usually not one call. A typical production flow retrieves source material, ranks it, drafts an answer, checks the answer with a second pass, and sometimes tries again. The architecture essay I published on architect.solutions describes this shape: a router, specialists and a validator, each easier to evaluate and cheaper to run than one giant prompt, at the price of more moving parts. More moving parts means more calls per outcome.</p>
+        <p>So the first question is not “what does a request cost?” It is “how many requests does one outcome take, on average and at the 95th percentile?”</p>
+        <h2>What does one accepted outcome cost?</h2>
+        <p>Here is a worked example. The numbers are illustrative, not from any company.</p>
+        <ul>
+          <li>One model call costs $0.02.</li>
+          <li>One outcome takes 4 calls: retrieve and rank, draft, validate, format. That is $0.08.</li>
+          <li>15% of outcomes need a rerun because the validator rejects the draft. Cost so far: about $0.092.</li>
+          <li>20% of outcomes go to a person for review. A review takes 3 minutes, and the reviewer costs $40 an hour fully loaded. That is $2.00 per review, or $0.40 averaged across all outcomes.</li>
+          <li>10% of outcomes are rejected after review and never delivered. The company paid for them and earned nothing.</li>
+        </ul>
+        <p>Total cost per outcome attempted: about $0.49. Divide by the 90% that are accepted, and the cost per accepted outcome is about <strong>$0.55</strong>.</p>
+        <p>The slide said $0.02. The business spends $0.55. That is 27 times more, and nearly all of the difference is not model cost at all. It is human review and rejected work.</p>
+        <p>Notice what this does to the margin story. If the company charges $1.00 per outcome, the slide implies 98% margin on inference. The unit view says 45% before anything else is counted. Both are arithmetically honest. Only one belongs in your model.</p>
+        <h2>Why does the number move after you invest?</h2>
+        <p>Three things make the unit cost unstable, and each is checkable.</p>
+        <p><strong>Usage is not uniform.</strong> Averages hide concentration. If a small share of customers or documents drive most of the calls, the average cost per outcome understates what the heaviest accounts cost. OWASP lists this class of problem as LLM10, Unbounded Consumption: cost that scales with usage in ways nobody capped. Its own examples include attackers running up a provider’s bill, but ordinary heavy users do the same thing more slowly, and nobody had to attack anything.</p>
+        <p><strong>Input size is not constant.</strong> Longer documents mean more text in every call, and retrieval systems often respond by pulling in more passages. Cost per outcome can rise faster than volume.</p>
+        <p><strong>The human share is a policy, not a constant.</strong> The 20% review rate above is a choice. If accuracy drops, it rises. If the company lowers it to protect margin, the error rate that reaches customers rises with it. One number is traded against the other, and the slide shows neither.</p>
+        <p>Chapter 18 of my book puts the check in one line: does the cost model hold at ten times current usage? A company that has modeled only the model-call price cannot answer it.</p>
+        <h2>Why is this now a disclosure question, not just a margin question?</h2>
+        <p>Regulators are paying attention to what companies say about AI. In late October 2026 the SEC’s enforcement director said in press interviews that the agency will act on public companies’ AI disclosures that fall short, as reported in a <a href="https://www.debevoise.com/insights/publications/2026/11/sec-enforcement-director-signals-continued-scrutin">Debevoise client note</a>. The same note advises reviewing statements that downplay the financial and strategic resources AI actually consumes, a pattern its authors call “AI hushing.”</p>
+        <p>This is not legal advice, and a private company’s pitch deck is not a filing. But an investor who carries a cost figure into a memo is repeating it. If the figure counts one call and the business runs on several calls plus a reviewer, the memo inherits the gap.</p>
+        <h2>What should you ask the company?</h2>
+        <p>Use these with the company’s technical lead and finance lead in the same room. Compare the answers against each other.</p>
+        <ul>
+          <li><strong>What is the unit the customer pays for, and how many model calls does one take?</strong> Credible: a number, with the average and the 95th percentile. Red flag: “It depends,” or the answer is one call.</li>
+          <li><strong>What fraction of outcomes are rerun, escalated to a person, or discarded?</strong> Credible: three separate percentages, tracked weekly. Red flag: only an “accuracy” figure.</li>
+          <li><strong>What does a human review cost per outcome, and who is counted?</strong> Credible: loaded labor cost, including managers and tooling. Red flag: reviewers are listed as support or operations, outside cost of revenue.</li>
+          <li><strong>What is cost per accepted outcome, trended for the last six months?</strong> Credible: a chart, with the definition of “accepted” written down. Red flag: a single number for today.</li>
+          <li><strong>Show cost per outcome for your top 10 accounts and your median account.</strong> Credible: both, with the spread explained. Red flag: only the blended average.</li>
+          <li><strong>What happens to cost if input size doubles? If volume grows 10x?</strong> Credible: a model that was built before the meeting. Red flag: a promise that prices are falling.</li>
+          <li><strong>Is there a spend cap per account, and what happens when it is hit?</strong> Credible: yes, enforced in the system, with an owner. Red flag: a policy in a document.</li>
+          <li><strong>Which model or vendor do these numbers assume, and what changes if it is swapped?</strong> Credible: named model, tested fallback, measured delta. Red flag: “We are model agnostic.”</li>
+        </ul>
+        <p>The red flags are the useful part. Each one is an answer someone gave without having measured. That is a finding about the company’s measurement discipline, whatever the number turns out to be.</p>
+        <h2>What should you do with the answer?</h2>
+        <p>You have three options, and the right one depends on what you were told.</p>
+        <ol>
+          <li><strong>Restate the margin.</strong> If the company can supply cost per accepted outcome, rebuild the gross margin from it and note the difference in the memo.</li>
+          <li><strong>Name it as a risk.</strong> If they cannot, say so in the memo: unit cost is not yet measured, margin is unverified, and here is the plan to measure it before the next round.</li>
+          <li><strong>Ask for a sample you pick.</strong> Choose twenty real outcomes from last month. Ask for the full call count, review time and final status of each. A company that runs production well can produce this in a day. One that cannot has told you something.</li>
+        </ol>
+        <p>The same test works on your own portfolio. Ask each company the first question on the list. The answer takes thirty seconds and tells you whether finance and engineering share a definition of a unit.</p>
+        <h2>What is the takeaway?</h2>
+        <p>A good AI company can tell you what one finished piece of work costs, what share of its cost is people, and how that changes with volume. A struggling one can tell you what a model call costs. Both are being truthful. Only one has found out what its business actually sells.</p>
+        <p>I have written elsewhere about measuring accuracy on a labelled set and about testing human review. Cost deserves the same rigor: define the unit, measure it, and be suspicious of any figure that does not say what it counted.</p>
+        <p><em>All numbers in the worked example are illustrative. This article is not legal or investment advice.</em></p>
+        <p><strong>Sources</strong></p>
+        <ul>
+          <li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/">OWASP Top 10 for LLM Applications 2025, LLM10: Unbounded Consumption</a></li>
+          <li><a href="https://www.debevoise.com/insights/publications/2026/11/sec-enforcement-director-signals-continued-scrutin">Debevoise, SEC Enforcement Director Signals Continued Scrutiny of Corporate AI Disclosures (November 2026)</a></li>
+          <li><a href="/writing/production-llm-systems.html">Production LLM Systems: What CTOs Need to Know</a>, Frank Goortani</li>
+        </ul>
+
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+
+        <p><a href="/writing/">Back to writing</a></p>
+      </div>
+    </section>
+  </main>
+  <script defer src="../assets/js/main.js"></script>
+</body>
+</html>
