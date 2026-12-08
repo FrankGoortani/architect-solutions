@@ -140,7 +140,7 @@ Medium @FrankGoortani
 
 GitHub FrankGoortani
 
-Email frank.goortani@gmail.com
+Email frank@goortani.com
 
 Speaking: Available for select speaking engagements on AI leadership, production LLM systems, and scaling engineering teams.
 
