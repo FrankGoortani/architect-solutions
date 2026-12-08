@@ -287,6 +287,12 @@ nav a[aria-current] {
 .hero .container {
   position: relative;
   z-index: 1;
+  width: 100%;
+}
+
+/* Articles: the hero shares the left edge of the article column below it */
+.hero--compact:has(+ section > .prose) .container {
+  max-width: var(--max-width-prose);
 }
 
 .hero h1 {
@@ -500,6 +506,15 @@ section.book-section {
 section.book-section .container {
   position: relative;
   z-index: 1;
+}
+
+/* One left edge for the book heading, paragraphs and button, and the author note under it */
+section.book-section .prose {
+  margin-left: 0;
+}
+
+section.book-section + section > .container.prose {
+  max-width: var(--max-width-content);
 }
 
 section.book-section h1,
@@ -929,6 +944,12 @@ footer {
 section.book-section a:not(.btn) {
   color: var(--color-on-dark);
   text-decoration: underline;
+}
+
+/* Links inside running text need more than colour (WCAG 1.4.1) */
+.prose :is(p, li) a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .prose ul + h2 {

@@ -7,7 +7,7 @@ Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused
 ## Pages
 
 - [Home](https://architect.solutions/): About Frank, current work, the book, and contact.
-- [The Centaur CTO](https://architect.solutions/book/): Book overview, author, and launch updates.
+- [The Centaur CTO](https://architect.solutions/book/): Book overview and author.
 - [What is a Centaur CTO?](https://architect.solutions/centaur-cto/): Definition, origin (Kasparov's advanced chess), centaur vs. cyborg, what to delegate to AI and what to keep.
 - [Writing](https://architect.solutions/writing/): Articles and essays on AI engineering and CTO leadership.
 - ["Cost per Request" Is Not a Unit Cost](https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html): AI unit economics measured per accepted outcome, not per model call.
