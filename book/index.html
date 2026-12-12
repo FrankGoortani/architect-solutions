@@ -14,6 +14,14 @@
   <link rel="canonical" href="https://architect.solutions/book/">
   <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
   {
@@ -44,45 +52,64 @@
   <script defer src="../assets/js/analytics.js"></script>
 </head>
 <body>
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-      <nav>
-        <ul>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/writing/">Writing</a></li>
-          <li><a href="/book/" aria-current="page">Book</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/" aria-current="page">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
-  <main>
-    <section class="book-section" aria-label="Book: The Centaur CTO">
-      <div class="container">
-        <span class="book-badge">Now writing</span>
-        <h1>The Centaur CTO: Leading with AI to Be More Human</h1>
-        <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a></p>
-        <div class="prose">
-          <p>A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Based on real experiences scaling FasterOutcomes, building award-winning systems at Uber, and 25+ years of engineering leadership.</p>
 
-          <p>The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment. Topics include: using AI as a leadership operating system, coaching and growing people, making hard tradeoffs, building trust, and deciding what should not be automated.</p>
-
-          <p>Start with the idea itself: <a href="/centaur-cto/">What is a Centaur CTO?</a>, with a glossary of the book's terms.</p>
+  <main id="main-content" class="book">
+    <section class="wrap opening">
+      <div>
+        <h1>The Centaur CTO</h1>
+        <p class="subtitle">Leading with AI to Be More Human</p>
+        <p class="lead">A book in progress by <a href="../#about">Frank Goortani</a> on what CTOs can delegate to AI and which decisions they need to keep.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.linkedin.com/in/frankgoortani/" data-umami-event="book_follow_linkedin">Follow on LinkedIn for updates <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
-        <p class="book-notify">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/frankgoortani/" target="_blank" rel="noopener" data-umami-event="book_follow_linkedin">Follow on LinkedIn for updates</a>
-        </p>
       </div>
+      <img class="plate centaur" src="../assets/images/centaur.webp" width="850" height="850" alt="A centaur studying a scroll">
     </section>
-    <section aria-label="About the author">
-      <div class="container prose">
-        <h2>About the author</h2>
-        <p>Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused on production LLM systems for legal and healthcare workflows, AI governance, and engineering leadership. Previously, he was a Solution Architect at Uber, where he built ELLE, an AI decision engine that cut manual privacy review time by roughly 70% across millions of decisions.</p>
-        <p><a href="https://goortani.com/">Full profile at goortani.com</a> · <a href="/writing/">Writing</a></p>
-      </div>
+    <section class="prose book-text">
+      <h2>What is a Centaur CTO?</h2>
+      <p>The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.</p>
+      <p>Drawing on 25+ years in software and architecture, including my work at Uber and FasterOutcomes, I’m writing about coaching people, building trust, making hard tradeoffs, and deciding what should stay in human hands.</p>
+      <p><a href="../centaur-cto/">Read the definition and glossary <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></p>
+      <h2>About the author</h2>
+      <p>Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused on production LLM systems for legal and healthcare workflows, AI governance, and engineering leadership. Previously, he was a Solution Architect at Uber, where he built ELLE, an AI decision engine that cut manual privacy review time by roughly 70% across millions of decisions.</p>
+      <p><a href="https://goortani.com/">Full profile <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
     </section>
   </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
   <script defer src="../assets/js/main.js"></script>
 </body>
 </html>

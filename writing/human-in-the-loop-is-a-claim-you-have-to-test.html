@@ -14,6 +14,14 @@
   <link rel="canonical" href="https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html">
   <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
   {
@@ -47,29 +55,42 @@
   <script defer src="../assets/js/analytics.js"></script>
 </head>
 <body>
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-      <nav>
-        <ul>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/writing/" aria-current="true">Writing</a></li>
-          <li><a href="/book/">Book</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
-  <main>
-    <section class="hero hero--compact">
-      <div class="container">
+
+  <main id="main-content" class="reading">
+    <section class="article-title">
+      <div>
+        <a class="back" href="../writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <h1>“Human in the Loop” Is a Claim You Have to Test</h1>
         <p class="hero-subheadline">In an AI diligence meeting, the phrase is offered as the answer to the risk question. It is usually the start of the question.</p>
         <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-05">November 5, 2026</time> · Also on <a href="https://medium.com/@FrankGoortani/human-in-the-loop-is-a-claim-you-have-to-test-e6dd5ad8eab1">Medium</a></p>
       </div>
     </section>
     <section>
-      <div class="container prose">
+      <div class="prose">
         <p><strong>TL;DR:</strong> When a company says its AI is safe because “a human reviews everything,” you have learned that a review step exists on a slide. You have not learned that it catches anything. Research on automation bias says reviewers drift toward agreeing with the machine, and the drift gets worse as the machine gets better. Five tests, listed at the end, separate a control from a ritual. Most can be run in a single meeting.</p>
         <h2>Why does the phrase carry so much weight?</h2>
         <p>Ask a founder what happens when the model is wrong and the answer is almost always the same: a person checks the output before it reaches the customer. It is a good answer to give. It is short, it sounds responsible, and it moves the conversation on to growth.</p>
@@ -111,12 +132,23 @@
         <p>Ask once, plainly: “If the model were wrong on 3% of today’s items, how would we know, and who would find out first?”</p>
         <p>If the answer starts with a person, ask how many of them, and how many seconds each. If it starts with a dashboard, ask what the dashboard measures independently of the people it is watching. If it starts with “we would hear from customers,” you have found where the control actually lives.</p>
 
-        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="../book/">architect.solutions/book</a>).</em></p>
 
-        <p><a href="/writing/">Back to writing</a></p>
+        <p><a href="../writing/">Back to writing</a></p>
       </div>
     </section>
   </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
   <script defer src="../assets/js/main.js"></script>
 </body>
 </html>

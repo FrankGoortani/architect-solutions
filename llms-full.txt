@@ -12,145 +12,67 @@ This file holds the full text of every page on https://architect.solutions. The 
 
 URL: https://architect.solutions/
 
-# Building Production AI Systems That Scale
+# Building production AI systems that scale.
 
-CTO at FasterOutcomes | Writing "The Centaur CTO" | 25+ Years in Software and Architecture
+I’m Frank Goortani, CTO at FasterOutcomes. I write about building AI systems and leading the engineering teams behind them.
 
-Read My Story About the Book
+Read the essays The Centaur CTO
 
-## Building FasterOutcomes from 0→1
+## Selected essays
 
-I joined FasterOutcomes as part-time CTO in March 2024 with a challenge: build an AI legal tech platform from scratch in 12 weeks. We shipped the MVP on schedule.
+All writing
 
-I became full-time CTO in June 2025. My work focuses on product architecture, engineering hiring, and preparing the platform for its next stage of growth.
+### “Cost per Request” Is Not a Unit Cost
 
-12 weeks MVP Launch
+An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.
 
-June 2025 Full-time CTO
+Nov 27, 2026
 
-Engineering Team Scaling
+### “95% Accurate” Is Not a Number Until You Know What Was Counted
 
-SOC 2 Type 2 Certified 2026
+An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.
 
-## Production AI Systems at Scale
+Nov 12, 2026
 
-Building award-winning systems from startups to global platforms
+### “Human in the Loop” Is a Claim You Have to Test
 
-2021-2025
+A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
 
-### Uber ELLE
+Nov 5, 2026
 
-Award-winning AI decision engine serving Uber's global privacy operations. Built production LLM systems for security and privacy automation.
+## The Centaur CTO
 
-- Award-winning AI decision engine
+Leading with AI to Be More Human
 
-- Global enterprise privacy platform
+I’m writing a book about the decisions that stay with a CTO as AI takes on more of the work. How do you coach engineers, build trust, and know when to step in?
 
-- Production LLM systems at Uber scale
-
-- 9 web applications, 50+ infrastructure projects
-
-2024
-
-### FasterOutcomes MVP
-
-Built an AI platform for legal and healthcare workflows from 0→1 in 12 weeks as part-time CTO, then became full-time CTO in June 2025.
-
-- 0→1 in 12 weeks (part-time CTO)
-
-- Architected and hands-on built most of the platform
-
-- SOC 2 Type 2 certified (2026)
-
-- Transitioned to full-time CTO (Jun 2025)
-
-2021-2025
-
-### BayRockLabs AI Practice
-
-GenAI lead architecting AI automation programs for enterprise clients.
-
-- GenAI consulting lead
-
-- Multiple enterprise clients
-
-- Production AI implementations
-
-- Technical architecture and strategy
-
-Now writing
-
-## The Centaur CTO: Leading with AI to Be More Human
-
-A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Based on real experiences scaling FasterOutcomes, building award-winning systems at Uber, and 25+ years of engineering leadership.
-
-The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment. Topics include: using AI as a leadership operating system, coaching and growing people, making hard tradeoffs, building trust, and deciding what should not be automated.
-
-More about the book · What is a Centaur CTO?
+About the book What is a Centaur CTO?
 
 Follow on LinkedIn for updates
 
-## Insights on AI Leadership
-
-Thoughts on building production AI systems, scaling engineering teams, and AI-powered leadership
-
-### What I Learned Scaling FasterOutcomes from 0→1
-
-Field notes from taking an AI platform for legal and healthcare workflows from MVP to production: product focus, team velocity and reliable AI.
-
-### Production LLM Systems: What CTOs Need to Know
-
-Moving from POCs to production LLM systems requires different thinking. Here's what I learned building ELLE at Uber and FasterOutcomes MVP.
-
-### The Parallel Contracts Model: A Post-Mortem
-
-From 2024-2025, I ran 3 parallel contracts simultaneously. Here's what worked, what didn't, and why I chose to go all-in as full-time CTO.
-
-See all articles →
-
 ## About Frank Goortani
 
-I'm CTO at FasterOutcomes, an AI platform for legal and healthcare workflows. I joined as part-time CTO in March 2024, built the MVP in 12 weeks, and went full-time in June 2025. I still architect and build much of the platform hands-on, working AI-assisted.
+I joined FasterOutcomes as part-time CTO in March 2024. We had 12 weeks to build an AI platform for legal and healthcare workflows. We shipped the MVP on schedule, and I became full-time CTO in June 2025. I still design and build much of the platform and lead engineering hiring. We achieved SOC 2 Type 2 certification in 2026.
 
-Previously, I was a Solution Architect at Uber, where I built the award-winning ELLE AI Decision Engine—a production LLM system serving Uber's global privacy operations.
+At Uber, I built ELLE, an award-winning AI decision engine for privacy and security reviews. I also led enterprise AI work at BayRockLabs. My 25+ years in software and architecture include roles at Canada Life, TD Bank, and The Home Depot Canada.
 
-My 25+ year career spans solution and application architecture at Canada Life and TD Bank, consulting at The Home Depot Canada, and now startup CTO. I've consistently focused on one thing: building production AI systems that scale.
+I hold an M.Sc. in Management and a B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family.
 
-### I specialize in:
+Full profile and CV
 
-- Production LLM systems (RAG, AI agents, agentic workflows)
+## Get in touch
 
-- Scaling engineering teams (startup to enterprise)
+I speak about AI leadership, production LLM systems, and scaling engineering teams. I’m also open to board and advisory seats at AI-first companies.
 
-- AI-assisted engineering workflows with modern AI tools
-
-- Technical strategy and decision-making
-
-- 0→1 product development
-
-I hold an M.Sc. in Management and B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family. When I'm not building AI systems, I'm writing "The Centaur CTO" and sharing insights with my 13K+ LinkedIn followers.
-
-## Let's Connect
-
-Focused full-time on FasterOutcomes, with select speaking and advisory engagements
-
-LinkedIn 13K+ followers
-
-Medium @FrankGoortani
-
-GitHub FrankGoortani
-
-Email frank@goortani.com
-
-Speaking: Available for select speaking engagements on AI leadership, production LLM systems, and scaling engineering teams.
-
-Advisory: Open to board and advisory opportunities at AI-first companies.
+frank@goortani.com
 
 ---
 
 # What Is a Centaur CTO? | Frank Goortani
 
 URL: https://architect.solutions/centaur-cto/
+
+All writing
 
 # What Is a Centaur CTO?
 
@@ -284,25 +206,27 @@ Follow on LinkedIn for updates
 
 URL: https://architect.solutions/book/
 
-Now writing
+# The Centaur CTO
 
-# The Centaur CTO: Leading with AI to Be More Human
+Leading with AI to Be More Human
 
-By Frank Goortani
-
-A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Based on real experiences scaling FasterOutcomes, building award-winning systems at Uber, and 25+ years of engineering leadership.
-
-The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment. Topics include: using AI as a leadership operating system, coaching and growing people, making hard tradeoffs, building trust, and deciding what should not be automated.
-
-Start with the idea itself: What is a Centaur CTO?, with a glossary of the book's terms.
+A book in progress by Frank Goortani on what CTOs can delegate to AI and which decisions they need to keep.
 
 Follow on LinkedIn for updates
+
+## What is a Centaur CTO?
+
+The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.
+
+Drawing on 25+ years in software and architecture, including my work at Uber and FasterOutcomes, I’m writing about coaching people, building trust, making hard tradeoffs, and deciding what should stay in human hands.
+
+Read the definition and glossary
 
 ## About the author
 
 Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused on production LLM systems for legal and healthcare workflows, AI governance, and engineering leadership. Previously, he was a Solution Architect at Uber, where he built ELLE, an AI decision engine that cut manual privacy review time by roughly 70% across millions of decisions.
 
-Full profile at goortani.com · Writing
+Full profile
 
 ---
 
@@ -310,69 +234,77 @@ Full profile at goortani.com · Writing
 
 URL: https://architect.solutions/writing/
 
-# Insights on AI Leadership
+# Writing
 
-Thoughts on building production AI systems, scaling engineering teams, and leading with AI
+RSS feed
 
-## Articles
-
-Definition
-
-### What Is a Centaur CTO?
-
-The idea behind the book: what a CTO hands to AI, what stays human, how to lead a team that works alongside AI agents, and a glossary of the terms.
+Essays and field notes on production AI, engineering teams, and the decisions CTOs make.
 
 AI Diligence
 
-### “Cost per Request” Is Not a Unit Cost
+## “Cost per Request” Is Not a Unit Cost
 
 An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.
 
+Nov 27, 2026
+
 AI Diligence
 
-### “95% Accurate” Is Not a Number Until You Know What Was Counted
+## “95% Accurate” Is Not a Number Until You Know What Was Counted
 
 An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.
 
-AI Diligence
-
-### “Human in the Loop” Is a Claim You Have to Test
-
-A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
+Nov 12, 2026
 
 Open Source
 
-### Your AI Agents Need Rules About Who Decides, Not Another Network
+## Your AI Agents Need Rules About Who Decides, Not Another Network
 
 Coordinating people and AI agents from different platforms through one GitHub repository, which always-on agents can take part, and the open Repo Channel Protocol.
 
+Nov 12, 2026
+
+AI Diligence
+
+## “Human in the Loop” Is a Claim You Have to Test
+
+A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
+
+Nov 5, 2026
+
+Definition
+
+## What Is a Centaur CTO?
+
+The idea behind the book: what a CTO hands to AI, what stays human, how to lead a team that works alongside AI agents, and a glossary of the terms.
+
+Sep 23, 2026
+
 Field Note
 
-### What I Learned Scaling FasterOutcomes from 0→1
+## What I Learned Scaling FasterOutcomes from 0→1
 
 Field notes from taking an AI platform for legal and healthcare workflows from MVP to production: product focus, team velocity and reliable AI.
 
+Apr 30, 2026
+
 Field Note
 
-### Production LLM Systems: What CTOs Need to Know
+## Production LLM Systems: What CTOs Need to Know
 
 Moving from POCs to production LLM systems requires different thinking. Here's what I learned building ELLE at Uber and FasterOutcomes MVP.
 
+Apr 30, 2026
+
 Field Note
 
-### The Parallel Contracts Model: A Post-Mortem
+## The Parallel Contracts Model: A Post-Mortem
 
 From 2024-2025, I ran 3 parallel contracts simultaneously. Here's what worked, what didn't, and why I chose to go all-in as full-time CTO.
 
-Coming Soon
+Apr 30, 2026
 
-### Scaling Engineering Teams
-
-Notes on engineering hiring, team culture, and sustainable delivery at FasterOutcomes.
-
-Article in progress
-
-Want to be notified when new articles are published?
+In progress Scaling Engineering Teams
 
 Follow on LinkedIn
 
@@ -381,6 +313,8 @@ Follow on LinkedIn
 # Scaling FasterOutcomes from 0 to 1 | Frank Goortani
 
 URL: https://architect.solutions/writing/scaling-fasteroutcomes.html
+
+All writing
 
 # What I Learned Scaling FasterOutcomes from 0 to 1
 
@@ -403,6 +337,8 @@ Back to writing
 # Production LLM Systems: What CTOs Need to Know
 
 URL: https://architect.solutions/writing/production-llm-systems.html
+
+All writing
 
 # Production LLM Systems: What CTOs Need to Know
 
@@ -503,6 +439,8 @@ Back to writing
 # Your AI Agents Need Rules About Who Decides, Not Another Network
 
 URL: https://architect.solutions/writing/repo-channel-protocol.html
+
+All writing
 
 # Your AI Agents Need Rules About Who Decides, Not Another Network
 
@@ -648,6 +586,8 @@ Back to writing
 
 URL: https://architect.solutions/writing/parallel-contracts-postmortem.html
 
+All writing
+
 # The Parallel Contracts Model: A Post-Mortem
 
 What the model made possible, where it became expensive, and why focus won.
@@ -669,6 +609,8 @@ Back to writing
 # “Cost per Request” Is Not a Unit Cost
 
 URL: https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html
+
+All writing
 
 # “Cost per Request” Is Not a Unit Cost
 
@@ -787,6 +729,8 @@ Back to writing
 # “95% Accurate” Is Not a Number Until You Know What Was Counted
 
 URL: https://architect.solutions/writing/95-percent-accurate-is-not-a-number.html
+
+All writing
 
 # “95% Accurate” Is Not a Number Until You Know What Was Counted
 
@@ -913,6 +857,8 @@ Back to writing
 # “Human in the Loop” Is a Claim You Have to Test
 
 URL: https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html
+
+All writing
 
 # “Human in the Loop” Is a Claim You Have to Test
 

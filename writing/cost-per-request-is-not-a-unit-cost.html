@@ -14,6 +14,14 @@
   <link rel="canonical" href="https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html">
   <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
   {
@@ -47,29 +55,42 @@
   <script defer src="../assets/js/analytics.js"></script>
 </head>
 <body>
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-      <nav>
-        <ul>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/writing/" aria-current="true">Writing</a></li>
-          <li><a href="/book/">Book</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
-  <main>
-    <section class="hero hero--compact">
-      <div class="container">
+
+  <main id="main-content" class="reading">
+    <section class="article-title">
+      <div>
+        <a class="back" href="../writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <h1>“Cost per Request” Is Not a Unit Cost</h1>
         <p class="hero-subheadline">An AI company’s margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.</p>
         <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-27">November 27, 2026</time> · Also on <a href="https://medium.com/@FrankGoortani/cost-per-request-is-not-a-unit-cost-17975684ae3d">Medium</a></p>
       </div>
     </section>
     <section>
-      <div class="container prose">
+      <div class="prose">
         <p><strong>TL;DR:</strong> A “cost per request” figure measures one call to a model. Customers pay for finished work, and finished work takes several calls, some reruns, some human review, and some rejections. Ask for the cost of one <em>accepted outcome</em>. The figures below are illustrative, and the gap between the two numbers is the point.</p>
         <p>An AI company shows you a slide: “Inference cost: $0.02 per request. Gross margin: 78%.” The number is probably true. It is also probably not the number your model needs.</p>
         <p>I have shipped production AI long enough to know where the slide and the invoice part ways. The slide counts one call. The business runs on a different unit, and the distance between the two is where margin goes missing.</p>
@@ -127,15 +148,26 @@
         <ul>
           <li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/">OWASP Top 10 for LLM Applications 2025, LLM10: Unbounded Consumption</a></li>
           <li><a href="https://www.debevoise.com/insights/publications/2026/11/sec-enforcement-director-signals-continued-scrutin">Debevoise, SEC Enforcement Director Signals Continued Scrutiny of Corporate AI Disclosures (November 2026)</a></li>
-          <li><a href="/writing/production-llm-systems.html">Production LLM Systems: What CTOs Need to Know</a>, Frank Goortani</li>
+          <li><a href="../writing/production-llm-systems.html">Production LLM Systems: What CTOs Need to Know</a>, Frank Goortani</li>
         </ul>
 
-        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="../book/">architect.solutions/book</a>).</em></p>
 
-        <p><a href="/writing/">Back to writing</a></p>
+        <p><a href="../writing/">Back to writing</a></p>
       </div>
     </section>
   </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
   <script defer src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -14,6 +14,14 @@
   <link rel="canonical" href="https://architect.solutions/writing/parallel-contracts-postmortem.html">
   <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
   {
@@ -46,37 +54,61 @@
   <script defer src="../assets/js/analytics.js"></script>
 </head>
 <body>
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-      <nav>
-        <ul>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/writing/" aria-current="true">Writing</a></li>
-          <li><a href="/book/">Book</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
-  <main>
-    <section class="hero hero--compact">
-      <div class="container">
+
+  <main id="main-content" class="reading">
+    <section class="article-title">
+      <div>
+        <a class="back" href="../writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <h1>The Parallel Contracts Model: A Post-Mortem</h1>
         <p class="hero-subheadline">What the model made possible, where it became expensive, and why focus won.</p>
         <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-04-30">April 30, 2026</time></p>
       </div>
     </section>
     <section>
-      <div class="container prose">
+      <div class="prose">
         <p>Parallel contracts can create useful leverage for a senior technical leader. They expose you to different product problems, architectures, teams, and business constraints in a compressed period of time.</p>
         <p>The tradeoff is context switching. Every serious technical role carries invisible load: architecture memory, people decisions, production risk, customer promises, and the need to be available when judgment matters.</p>
         <p>Over time, the question shifted from "can this be done?" to "is this the best operating model for the kind of CTO work I want to do?" For deeper company-building work, focus became the better answer.</p>
         <p>The lesson was not that optionality is bad. It was that optionality has a carrying cost, and at some point concentration produces better decisions, stronger teams, and more durable outcomes.</p>
-        <p><a href="/writing/">Back to writing</a></p>
+        <p><a href="../writing/">Back to writing</a></p>
       </div>
     </section>
   </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
   <script defer src="../assets/js/main.js"></script>
 </body>
 </html>

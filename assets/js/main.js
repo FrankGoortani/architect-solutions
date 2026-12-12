@@ -1,86 +1,39 @@
-/**
- * Architect.solutions - Minimal JavaScript
- * Frank Goortani - Thought Leadership Platform
- */
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('.theme');
+  const preference = matchMedia('(prefers-color-scheme: dark)');
+  const menu = document.querySelector('.menu');
+  const navigation = document.getElementById('navigation');
 
-// Dark Mode Toggle
-(function() {
-  var toggle = document.querySelector('.theme-toggle');
-  if (!toggle) return;
-
-  var saved = localStorage.getItem('theme');
-  if (saved) {
-    document.documentElement.setAttribute('data-theme', saved);
+  function updateTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches;
+    theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    theme.dataset.dark = String(dark);
   }
 
-  function updateToggle() {
-    var theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'dark') {
-      toggle.textContent = '\u2609';
-      toggle.setAttribute('aria-label', 'Switch to light mode');
-    } else if (theme === 'light') {
-      toggle.textContent = '\u263E';
-      toggle.setAttribute('aria-label', 'Switch to dark mode');
-    } else {
-      // OS preference
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      toggle.textContent = prefersDark ? '\u2609' : '\u263E';
-      toggle.setAttribute('aria-label', prefersDark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
+  updateTheme();
+  preference.addEventListener('change', updateTheme);
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    root.dataset.theme = theme.dataset.dark === 'true' ? 'light' : 'dark';
+    updateTheme();
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  });
+
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    navigation.classList.toggle('open', open);
+    if (open) navigation.querySelector('a').focus();
   }
 
-  updateToggle();
-
-  toggle.addEventListener('click', function() {
-    var current = document.documentElement.getAttribute('data-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    var next;
-    if (!current) {
-      next = prefersDark ? 'light' : 'dark';
-    } else if (current === 'dark') {
-      next = 'light';
-    } else {
-      next = 'dark';
+  menu.hidden = false;
+  root.classList.add('js');
+  menu.addEventListener('click', () => setMenu(!navigation.classList.contains('open')));
+  navigation.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigation.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
     }
-
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateToggle();
   });
 })();
-
-// Mobile Menu Toggle
-document.addEventListener('DOMContentLoaded', function() {
-  var menuToggle = document.querySelector('.menu-toggle');
-  var nav = document.querySelector('nav');
-
-  if (menuToggle && nav) {
-    menuToggle.addEventListener('click', function() {
-      nav.classList.toggle('mobile-open');
-      var isExpanded = nav.classList.contains('mobile-open');
-      menuToggle.setAttribute('aria-expanded', isExpanded);
-    });
-  }
-
-  // Close mobile menu when anchor links are clicked (smooth scroll handled by CSS)
-  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-    anchor.addEventListener('click', function() {
-      if (nav && menuToggle && nav.classList.contains('mobile-open')) {
-        nav.classList.remove('mobile-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-
-  // Keyboard Navigation Enhancement
-  document.body.addEventListener('keydown', function(e) {
-    if (e.key === 'Tab') {
-      document.body.classList.add('keyboard-navigation');
-    }
-  });
-
-  document.body.addEventListener('mousedown', function() {
-    document.body.classList.remove('keyboard-navigation');
-  });
-});

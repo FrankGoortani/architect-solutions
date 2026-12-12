@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:26:09.286865+00:00",
+  "title": "Design System: Architect.Solutions",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.045 35)",
+          "oklch(26% 0.09 35)",
+          "oklch(38% 0.14 35)",
+          "oklch(49% 0.18 35)",
+          "oklch(61% 0.2 35)",
+          "oklch(72% 0.15 35)",
+          "oklch(84% 0.08 35)",
+          "oklch(95% 0.025 35)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper Dark",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink Dark",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Dark",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "tonalRamp": [
+          "oklch(15% 0.004 85)",
+          "oklch(26% 0.009 85)",
+          "oklch(38% 0.014 85)",
+          "oklch(49% 0.018 85)",
+          "oklch(61% 0.02 85)",
+          "oklch(72% 0.015 85)",
+          "oklch(84% 0.008 85)",
+          "oklch(95% 0.003 85)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Accent Dark",
+        "tonalRamp": [
+          "oklch(15% 0.045 35)",
+          "oklch(26% 0.09 35)",
+          "oklch(38% 0.14 35)",
+          "oklch(49% 0.18 35)",
+          "oklch(61% 0.2 35)",
+          "oklch(72% 0.15 35)",
+          "oklch(84% 0.08 35)",
+          "oklch(95% 0.025 35)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening titles"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Essay titles in lists"
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Long-form prose"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Short introductions and supporting copy"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Action links"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "Arrow movement",
+        "value": "transform .25s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Link hover when motion is enabled"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Max 1000px",
+        "value": "1000px"
+      },
+      {
+        "name": "Max 780px",
+        "value": "780px"
+      },
+      {
+        "name": "Max 600px",
+        "value": "600px"
+      },
+      {
+        "name": "Max 415px",
+        "value": "415px"
+      },
+      {
+        "name": "Max 370px",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Open the essay archive.",
+      "html": "<a class=\"ds-btn\" href=\"./writing/\">Read the essays <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h18m-7-7 7 7-7 7\"/></svg></a>",
+      "css": "a{color:var(--ink,#201f1b);text-decoration:none;font:550 1rem/1.4 var(--sans,\"Public Sans\",sans-serif)}a:hover{color:var(--accent,#b42e17)}.ds-icon{stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:1.2em;height:1.2em}a:focus-visible{outline:3px solid var(--accent,#b42e17);outline-offset:5px}a{display:inline-flex;align-items:center;gap:.7rem}.ds-btn{gap:1.25rem;background:var(--ink,#201f1b);color:var(--paper,#faf8f2);padding:.95rem 1.4rem;border-radius:5px}.ds-btn:hover{background:var(--accent,#b42e17);color:var(--paper,#faf8f2)}@media(prefers-reduced-motion:no-preference){.ds-icon{transition:transform .25s cubic-bezier(.16,1,.3,1)}a:hover .ds-icon{transform:translateX(3px)}}"
+    },
+    {
+      "name": "Book link",
+      "kind": "custom",
+      "refersTo": "book-link",
+      "description": "Open the book overview.",
+      "html": "<a class=\"ds-book-link\" href=\"./book/\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14\"/></svg> The Centaur CTO</a>",
+      "css": "a{color:var(--ink,#201f1b);text-decoration:none;font:550 1rem/1.4 var(--sans,\"Public Sans\",sans-serif)}a:hover{color:var(--accent,#b42e17)}.ds-icon{stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:1.2em;height:1.2em}a:focus-visible{outline:3px solid var(--accent,#b42e17);outline-offset:5px}a{display:inline-flex;align-items:center;gap:.7rem}.ds-icon{width:1.4rem;height:1.4rem}a:hover{text-decoration:underline}"
+    },
+    {
+      "name": "Back link",
+      "kind": "custom",
+      "refersTo": "back",
+      "description": "Return to the writing index.",
+      "html": "<a class=\"ds-back\" href=\"../writing/\">All writing <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h18m-7-7 7 7-7 7\"/></svg></a>",
+      "css": "a{color:var(--ink,#201f1b);text-decoration:none;font:550 1rem/1.4 var(--sans,\"Public Sans\",sans-serif)}a:hover{color:var(--accent,#b42e17)}.ds-icon{stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:1.2em;height:1.2em}a:focus-visible{outline:3px solid var(--accent,#b42e17);outline-offset:5px}a{display:inline-flex;align-items:center;gap:.7rem}.ds-back{flex-direction:row-reverse;color:var(--accent,#b42e17)}.ds-icon{transform:rotate(180deg)}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Navigate the publication.",
+      "html": "<nav id=\"navigation\" aria-label=\"Main\">\n        <a href=\"../writing/\">Writing</a>\n        <a href=\"../book/\" aria-current=\"page\">Book</a>\n        <a href=\"../#about\">About</a>\n        <a href=\"../#contact\">Contact</a>\n    </nav>",
+      "css": "a{color:var(--ink,#201f1b);text-decoration:none;font:550 1rem/1.4 var(--sans,\"Public Sans\",sans-serif)}a:hover{color:var(--accent,#b42e17)}.ds-icon{stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:1.2em;height:1.2em}a:focus-visible{outline:3px solid var(--accent,#b42e17);outline-offset:5px}nav{display:flex;gap:clamp(1.25rem,3vw,3rem);flex-wrap:wrap}nav a{font-weight:500;padding-block:.6rem}nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent,#b42e17);text-underline-offset:.45em}"
+    },
+    {
+      "name": "Essay row",
+      "kind": "custom",
+      "refersTo": "entry",
+      "description": "Open the selected essay.",
+      "html": "<article class=\"ds-entry\">\n        <span class=\"ds-topic\">AI Diligence</span>\n        <div>\n          <h2><a href=\"../writing/cost-per-request-is-not-a-unit-cost.html\" data-umami-event=\"article_open\" data-umami-event-article=\"cost-per-request\">“Cost per Request” Is Not a Unit Cost</a></h2>\n          <p>An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.</p>\n        </div>\n        <time datetime=\"2026-11-27\">Nov 27, 2026</time>\n        <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg>\n      </article>",
+      "css": "a{color:var(--ink,#201f1b);text-decoration:none;font:550 1rem/1.4 var(--sans,\"Public Sans\",sans-serif)}a:hover{color:var(--accent,#b42e17)}.ds-icon{stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:1.2em;height:1.2em}a:focus-visible{outline:3px solid var(--accent,#b42e17);outline-offset:5px}.ds-entry{position:relative;display:flex;align-items:center;gap:3%;border-top:1px solid var(--rule,#c9c7be);padding-block:2rem;font:400 1rem/1.62 var(--sans,\"Public Sans\",sans-serif);color:var(--muted,#54534e)}h2,p{margin:0}h2 a{font:510 clamp(1.7rem,2.25vw,2.2rem)/1.16 var(--serif,\"Source Serif 4\",Georgia,serif);letter-spacing:-.025em}a:after{content:\"\";position:absolute;inset:0}.ds-topic,time{font-size:.9375rem}time{font-variant-numeric:tabular-nums}.ds-entry:hover a,.ds-entry:hover .ds-icon{color:var(--accent,#b42e17)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Illustrated folio",
+    "overview": "An arch and a vermilion sun identify the publication. Black engravings give each subject a recognizable silhouette.\n\nThin rules separate entries. In the essays, a narrower column and generous leading carry the reader through longer arguments.",
+    "keyCharacteristics": [
+      "Engravings on ivory paper",
+      "Serif titles and article text",
+      "Ruled essay lists"
+    ],
+    "rules": [
+      {
+        "name": "The Reading Rule",
+        "body": "Underline links in bylines and article prose.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep keyboard focus visible in both themes.",
+      "Do use tabular numerals for dates in essay lists."
+    ],
+    "donts": [
+      "Don’t put shadows behind the illustrations.",
+      "Don’t animate arrows when readers prefer reduced motion."
+    ]
+  }
+}

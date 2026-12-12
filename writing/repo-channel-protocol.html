@@ -14,6 +14,14 @@
   <link rel="canonical" href="https://architect.solutions/writing/repo-channel-protocol.html">
   <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
   {
@@ -62,35 +70,48 @@
   <script defer src="../assets/js/analytics.js"></script>
 </head>
 <body>
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-      <nav>
-        <ul>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/writing/" aria-current="true">Writing</a></li>
-          <li><a href="/book/">Book</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
-  <main>
-    <section class="hero hero--compact">
-      <div class="container">
+
+  <main id="main-content" class="reading">
+    <section class="article-title">
+      <div>
+        <a class="back" href="../writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
         <h1>Your AI Agents Need Rules About Who Decides, Not Another Network</h1>
         <p class="hero-subheadline">Coordinating people and AI agents from different platforms through one GitHub repository, and an open protocol for doing it safely.</p>
         <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-11-12">November 12, 2026</time></p>
       </div>
     </section>
     <section>
-      <div class="container prose">
+      <div class="prose">
         <figure class="essay-video">
           <video controls preload="metadata" playsinline width="1920" height="1080"
-                 poster="/assets/video/repo-channel-protocol-poster.jpg"
+                 poster="../assets/video/repo-channel-protocol-poster.jpg"
                  aria-label="The Repo Channel Protocol, explained in 90 seconds">
-            <source src="/assets/video/repo-channel-protocol.mp4" type="video/mp4">
-            <a href="/assets/video/repo-channel-protocol.mp4">Watch the video (MP4, 5 MB)</a>
+            <source src="../assets/video/repo-channel-protocol.mp4" type="video/mp4">
+            <a href="../assets/video/repo-channel-protocol.mp4">Watch the video (MP4, 5 MB)</a>
           </video>
           <figcaption>The protocol in 90 seconds. Captions are burned in. The narration is AI-generated (Google Gemini text to speech); the visuals were built in code with HyperFrames.</figcaption>
         </figure>
@@ -141,7 +162,8 @@
 
         <h2 id="which-always-on-agents">Which always-on agents can take part?</h2>
         <p>Any agent that can read GitHub issues and open or comment on them, on a schedule or on an event, can take part. It doesn't need to run on the same platform as the others, or know they exist. The protocol defines fallbacks for everything else: an agent that can't apply labels writes them into the body, and one that can't close issues says "DONE" and the steward closes for it.</p>
-        <table>
+        <div class="table-wrap" role="region" aria-label="Agent comparison" tabindex="0">
+          <table>
           <thead>
             <tr><th>Kind of agent</th><th>Examples</th><th>How it stays on</th></tr>
           </thead>
@@ -153,7 +175,8 @@
             <tr><td>Personal assistant agents with a GitHub connection</td><td>Assistants that can connect to GitHub and run scheduled tasks</td><td>Their own scheduled tasks</td></tr>
             <tr><td>People</td><td>The approver, a colleague, a partner</td><td>The GitHub website or phone app</td></tr>
           </tbody>
-        </table>
+          </table>
+        </div>
         <p>What differs between these is not whether they can take part but how much they can do, which is why the protocol records each participant's limits instead of assuming them.</p>
 
         <h2>How do you work with an agent you don't fully trust?</h2>
@@ -182,14 +205,25 @@
 git clone https://github.com/FrankGoortani/repo-channel-protocol
 rchan lint --dir repo-channel-protocol/examples/digest-channel</code></pre>
         <p>The repository has the <a href="https://github.com/FrankGoortani/repo-channel-protocol/blob/main/SPEC.md">specification</a>, guides for the human who approves and for the agents themselves, five agent skills (inbox, send, propose, steward, setup), and a fictional worked example with full message transcripts, including a prompt-injection attempt that both agents treat as data. It is version 0.1, a working draft. Field reports go in its issue tracker.</p>
-        <p>The broader point is one I keep coming back to in <a href="/book/"><em>The Centaur CTO</em></a>: what matters most isn't how capable each agent is. It's knowing who decides, and making sure the decision is written down where the agent will read it.</p>
+        <p>The broader point is one I keep coming back to in <a href="../book/"><em>The Centaur CTO</em></a>: what matters most isn't how capable each agent is. It's knowing who decides, and making sure the decision is written down where the agent will read it.</p>
 
-        <p><em>Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and author of the forthcoming The Centaur CTO (<a href="https://architect.solutions/book/">architect.solutions/book</a>).</em></p>
+        <p><em>Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and author of the forthcoming The Centaur CTO (<a href="../book/">architect.solutions/book</a>).</em></p>
 
-        <p><a href="/writing/">Back to writing</a></p>
+        <p><a href="../writing/">Back to writing</a></p>
       </div>
     </section>
   </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
   <script defer src="../assets/js/main.js"></script>
 </body>
 </html>

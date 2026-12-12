@@ -28,10 +28,16 @@
   <!-- Robots -->
   <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
 
   <!-- CSS -->
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="assets/css/main.css">
 
   <!-- Structured Data -->
@@ -98,314 +104,122 @@
   <script defer src="assets/js/analytics.js"></script>
 </head>
 <body>
-
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Header & Navigation -->
-  <header>
-    <div class="container header-content">
-      <a href="/" class="logo">Frank Goortani</a>
-
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#writing">Writing</a></li>
-          <li><a href="#book">Book</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <button class="theme-toggle" aria-label="Switch to dark mode">&#9790;</button>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="./writing/">Writing</a>
+        <a href="./book/">Book</a>
+        <a href="./#about">About</a>
+        <a href="./#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-label="Introduction">
-      <div class="container">
-        <h1>Building Production AI Systems That Scale</h1>
-        <p class="hero-subheadline">CTO at FasterOutcomes | Writing "The Centaur CTO" | 25+ Years in Software and Architecture</p>
-        <div class="hero-cta">
-          <a href="#about" class="btn btn-primary">Read My Story</a>
-          <a href="/book/" class="btn btn-secondary">About the Book</a>
+  <main id="main-content" class="home">
+    <section class="opening wrap">
+      <div>
+        <h1>Building production AI systems <em>that scale.</em></h1>
+        <p class="lead">I’m <a href="#about">Frank Goortani</a>, CTO at FasterOutcomes. I write about building AI systems and leading the engineering teams behind them.</p>
+        <div class="actions">
+          <a class="btn" href="./writing/">Read the essays <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          <a class="book-link" href="./book/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> The Centaur CTO</a>
         </div>
+      </div>
+      <img src="./assets/images/aqueduct.webp" class="plate aqueduct" width="1536" height="1024" fetchpriority="high" alt="A lone figure climbs the steps of a stone aqueduct against a red sun.">
+    </section>
+
+    <section class="wrap selected" id="writing">
+      <div class="section-head">
+        <h2>Selected essays</h2>
+        <a href="./writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <article class="entry">
+        <span aria-hidden="true" class="plate spot spot-1"></span>
+        <div>
+          <h3><a href="./writing/cost-per-request-is-not-a-unit-cost.html" data-umami-event="article_open" data-umami-event-article="cost-per-request">“Cost per Request” Is Not a Unit Cost</a></h3>
+          <p>An AI company's margin depends on what one accepted outcome costs, not what one model call costs. The two numbers can differ by a factor of twenty.</p>
+        </div>
+        <time datetime="2026-11-27">Nov 27, 2026</time>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </article>
+      <article class="entry">
+        <span aria-hidden="true" class="plate spot spot-2"></span>
+        <div>
+          <h3><a href="./writing/95-percent-accurate-is-not-a-number.html" data-umami-event="article_open" data-umami-event-article="95-percent-accurate">“95% Accurate” Is Not a Number Until You Know What Was Counted</a></h3>
+          <p>An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.</p>
+        </div>
+        <time datetime="2026-11-12">Nov 12, 2026</time>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </article>
+      <article class="entry">
+        <span aria-hidden="true" class="plate spot spot-3"></span>
+        <div>
+          <h3><a href="./writing/human-in-the-loop-is-a-claim-you-have-to-test.html" data-umami-event="article_open" data-umami-event-article="human-in-the-loop">“Human in the Loop” Is a Claim You Have to Test</a></h3>
+          <p>A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.</p>
+        </div>
+        <time datetime="2026-11-05">Nov 5, 2026</time>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </article>
+    </section>
+
+    <section class="wrap feature" id="book">
+      <img class="plate centaur" src="./assets/images/centaur.webp" width="850" height="850" alt="A centaur studying a scroll" loading="lazy">
+      <div>
+        <h2>The Centaur CTO</h2>
+        <p class="subtitle">Leading with AI to Be More Human</p>
+        <p>I’m writing a book about the decisions that stay with a CTO as AI takes on more of the work. How do you coach engineers, build trust, and know when to step in?</p>
+        <div class="actions">
+          <a href="./book/" class="btn">About the book <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          <a href="./centaur-cto/">What is a Centaur CTO?</a>
+        </div>
+        <a class="follow-book" href="https://www.linkedin.com/in/frankgoortani/" data-umami-event="book_follow_linkedin">Follow on LinkedIn for updates <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
 
-    <!-- Current Role Highlight -->
-    <section aria-label="Current role at FasterOutcomes">
-      <div class="container">
-        <div class="section-title">
-          <h2>Building FasterOutcomes from 0→1</h2>
-        </div>
-
-        <div class="prose">
-          <p>I joined FasterOutcomes as part-time CTO in March 2024 with a challenge: build an AI legal tech platform from scratch in 12 weeks. We shipped the MVP on schedule.</p>
-
-          <p>I became full-time CTO in June 2025. My work focuses on product architecture, engineering hiring, and preparing the platform for its next stage of growth.</p>
-        </div>
-
-        <div class="metrics">
-          <div class="metric">
-            <span class="metric-value">12 weeks</span>
-            <span class="metric-label">MVP Launch</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value">June 2025</span>
-            <span class="metric-label">Full-time CTO</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value">Engineering</span>
-            <span class="metric-label">Team Scaling</span>
-          </div>
-          <div class="metric">
-            <span class="metric-value">SOC 2 Type 2</span>
-            <span class="metric-label">Certified 2026</span>
-          </div>
-        </div>
+    <section class="wrap author" id="about">
+      <img src="./assets/images/frank-headshot.png" alt="Frank Goortani" width="1088" height="1070" loading="lazy">
+      <div>
+        <h2>About Frank Goortani</h2>
+        <p>I joined FasterOutcomes as part-time CTO in March 2024. We had 12 weeks to build an AI platform for legal and healthcare workflows. We shipped the MVP on schedule, and I became full-time CTO in June 2025. I still design and build much of the platform and lead engineering hiring. We achieved SOC 2 Type 2 certification in 2026.</p>
+        <p>At Uber, I built ELLE, an award-winning AI decision engine for privacy and security reviews. I also led enterprise AI work at BayRockLabs. My 25+ years in software and architecture include roles at Canada Life, TD Bank, and The Home Depot Canada.</p>
+        <p>I hold an M.Sc. in Management and a B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family.</p>
+        <a class="text-link" href="https://goortani.com/">Full profile and CV <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
 
-    <!-- Track Record -->
-    <section aria-label="Track record of production AI systems">
-      <div class="container">
-        <div class="section-title">
-          <h2>Production AI Systems at Scale</h2>
-          <p class="section-subtitle">Building award-winning systems from startups to global platforms</p>
-        </div>
-
-        <div class="grid-3">
-          <!-- Project 1: Uber ELLE -->
-          <div class="card">
-            <span class="card-meta">2021-2025</span>
-            <h3>Uber ELLE</h3>
-            <p>Award-winning AI decision engine serving Uber's global privacy operations. Built production LLM systems for security and privacy automation.</p>
-            <ul>
-              <li>Award-winning AI decision engine</li>
-              <li>Global enterprise privacy platform</li>
-              <li>Production LLM systems at Uber scale</li>
-              <li>9 web applications, 50+ infrastructure projects</li>
-            </ul>
-          </div>
-
-          <!-- Project 2: FasterOutcomes MVP -->
-          <div class="card">
-            <span class="card-meta">2024</span>
-            <h3>FasterOutcomes MVP</h3>
-            <p>Built an AI platform for legal and healthcare workflows from 0→1 in 12 weeks as part-time CTO, then became full-time CTO in June 2025.</p>
-            <ul>
-              <li>0→1 in 12 weeks (part-time CTO)</li>
-              <li>Architected and hands-on built most of the platform</li>
-              <li>SOC 2 Type 2 certified (2026)</li>
-              <li>Transitioned to full-time CTO (Jun 2025)</li>
-            </ul>
-          </div>
-
-          <!-- Project 3: BayRockLabs AI Practice -->
-          <div class="card">
-            <span class="card-meta">2021-2025</span>
-            <h3>BayRockLabs AI Practice</h3>
-            <p>GenAI lead architecting AI automation programs for enterprise clients.</p>
-            <ul>
-              <li>GenAI consulting lead</li>
-              <li>Multiple enterprise clients</li>
-              <li>Production AI implementations</li>
-              <li>Technical architecture and strategy</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Book Section -->
-    <section id="book" class="book-section" aria-label="Book: The Centaur CTO">
-      <div class="container">
-        <span class="book-badge">Now writing</span>
-        <h2>The Centaur CTO: Leading with AI to Be More Human</h2>
-        <div class="prose">
-          <p>A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Based on real experiences scaling FasterOutcomes, building award-winning systems at Uber, and 25+ years of engineering leadership.</p>
-
-          <p>The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment. Topics include: using AI as a leadership operating system, coaching and growing people, making hard tradeoffs, building trust, and deciding what should not be automated.</p>
-        </div>
-
-        <p><a href="/book/">More about the book</a> · <a href="/centaur-cto/">What is a Centaur CTO?</a></p>
-        <p class="book-notify">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/frankgoortani/" target="_blank" rel="noopener" data-umami-event="book_follow_linkedin">Follow on LinkedIn for updates</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- Insights & Writing -->
-    <section id="writing" aria-label="Writing and insights on AI leadership">
-      <div class="container">
-        <div class="section-title">
-          <h2>Insights on AI Leadership</h2>
-          <p class="section-subtitle">Thoughts on building production AI systems, scaling engineering teams, and AI-powered leadership</p>
-        </div>
-
-        <div class="grid-3">
-          <!-- Blog Post 1 -->
-          <article class="card">
-            <h3><a href="writing/scaling-fasteroutcomes.html">What I Learned Scaling FasterOutcomes from 0→1</a></h3>
-            <p>Field notes from taking an AI platform for legal and healthcare workflows from MVP to production: product focus, team velocity and reliable AI.</p>
-          </article>
-
-          <!-- Blog Post 2 -->
-          <article class="card">
-            <h3><a href="writing/production-llm-systems.html">Production LLM Systems: What CTOs Need to Know</a></h3>
-            <p>Moving from POCs to production LLM systems requires different thinking. Here's what I learned building ELLE at Uber and FasterOutcomes MVP.</p>
-          </article>
-
-          <!-- Blog Post 3 -->
-          <article class="card">
-            <h3><a href="writing/parallel-contracts-postmortem.html">The Parallel Contracts Model: A Post-Mortem</a></h3>
-            <p>From 2024-2025, I ran 3 parallel contracts simultaneously. Here's what worked, what didn't, and why I chose to go all-in as full-time CTO.</p>
-          </article>
-        </div>
-
-        <div class="text-center mt-8">
-          <a href="writing/" class="btn btn-primary">See all articles →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Frank -->
-    <section id="about" aria-label="About Frank Goortani">
-      <div class="container">
-        <div class="section-title">
-          <h2>About Frank Goortani</h2>
-        </div>
-
-        <div class="about-content">
-          <picture>
-            <source srcset="assets/images/frank-headshot.webp" type="image/webp">
-            <img src="assets/images/frank-headshot.png" alt="Frank Goortani" class="headshot" loading="lazy" width="200" height="200">
-          </picture>
-
-          <div class="about-text">
-            <p>I'm CTO at FasterOutcomes, an AI platform for legal and healthcare workflows. I joined as part-time CTO in March 2024, built the MVP in 12 weeks, and went full-time in June 2025. I still architect and build much of the platform hands-on, working AI-assisted.</p>
-
-            <p>Previously, I was a Solution Architect at Uber, where I built the award-winning ELLE AI Decision Engine—a production LLM system serving Uber's global privacy operations.</p>
-
-            <p>My 25+ year career spans solution and application architecture at Canada Life and TD Bank, consulting at The Home Depot Canada, and now startup CTO. I've consistently focused on one thing: building production AI systems that scale.</p>
-
-            <h3 class="about-subhead">I specialize in:</h3>
-            <ul>
-              <li>Production LLM systems (RAG, AI agents, agentic workflows)</li>
-              <li>Scaling engineering teams (startup to enterprise)</li>
-              <li>AI-assisted engineering workflows with modern AI tools</li>
-              <li>Technical strategy and decision-making</li>
-              <li>0→1 product development</li>
-            </ul>
-
-            <p>I hold an M.Sc. in Management and B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family. When I'm not building AI systems, I'm writing "The Centaur CTO" and sharing insights with my 13K+ LinkedIn followers.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Connect -->
-    <section id="contact" aria-label="Contact and social links">
-      <div class="container">
-        <div class="section-title">
-          <h2>Let's Connect</h2>
-          <p class="section-subtitle">Focused full-time on FasterOutcomes, with select speaking and advisory engagements</p>
-        </div>
-
-        <div class="connect-links">
-          <a href="https://linkedin.com/in/frankgoortani" target="_blank" rel="noopener" class="connect-link">
-            <svg class="connect-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-            <div>
-              <strong>LinkedIn</strong><br>
-              <small>13K+ followers</small>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@FrankGoortani" target="_blank" rel="noopener" class="connect-link">
-            <svg class="connect-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-            </svg>
-            <div>
-              <strong>Medium</strong><br>
-              <small>@FrankGoortani</small>
-            </div>
-          </a>
-
-          <a href="https://github.com/FrankGoortani" target="_blank" rel="noopener" class="connect-link">
-            <svg class="connect-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-            <div>
-              <strong>GitHub</strong><br>
-              <small>FrankGoortani</small>
-            </div>
-          </a>
-
-          <a href="mailto:frank@goortani.com" class="connect-link">
-            <svg class="connect-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-            <div>
-              <strong>Email</strong><br>
-              <small>frank@goortani.com</small>
-            </div>
-          </a>
-        </div>
-
-        <div class="prose text-center mt-8">
-          <p><strong>Speaking:</strong> Available for select speaking engagements on AI leadership, production LLM systems, and scaling engineering teams.</p>
-          <p><strong>Advisory:</strong> Open to board and advisory opportunities at AI-first companies.</p>
-        </div>
+    <section class="wrap contact" id="contact">
+      <h2>Get in touch</h2>
+      <div>
+        <p>I speak about AI leadership, production LLM systems, and scaling engineering teams. I’m also open to board and advisory seats at AI-first companies.</p>
+        <a class="connect-link" href="mailto:frank@goortani.com">frank@goortani.com <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>Frank Goortani</h3>
-          <p>CTO at FasterOutcomes<br>Writing "The Centaur CTO"</p>
-        </div>
-
-        <div class="footer-section">
-          <h3>Links</h3>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#writing">Writing</a></li>
-            <li><a href="#book">Book</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-section">
-          <h3>Connect</h3>
-          <ul>
-            <li><a href="https://linkedin.com/in/frankgoortani" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://medium.com/@FrankGoortani" target="_blank" rel="noopener">Medium</a></li>
-            <li><a href="https://github.com/FrankGoortani" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="mailto:frank@goortani.com">Email</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 Frank Goortani. All rights reserved.</p>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="./feed.xml">RSS</a>
+    </nav>
   </footer>
-
-  <!-- JavaScript -->
-  <script defer src="assets/js/main.js"></script>
-
+  <script defer src="./assets/js/main.js"></script>
 </body>
 </html>
