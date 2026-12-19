@@ -33,6 +33,7 @@
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
+    document.documentElement.classList.add('js'); // before first paint, so the phone menu doesn't collapse late
     try {
       const mode = localStorage.getItem('theme');
       if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;

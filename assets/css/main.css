@@ -18,10 +18,19 @@
   font-display: swap;
 }
 
+/* Local fonts scaled to the web fonts' widths, so lines keep their breaks when the web fonts swap in */
+@font-face { font-family: "Serif Fallback"; src: local("Georgia"); font-weight: 400; size-adjust: 101.71%;
+  ascent-override: 101.86%; descent-override: 32.94%; line-gap-override: 0% }
+@font-face { font-family: "Serif Fallback"; src: local("Georgia"); font-weight: 401 900; size-adjust: 93.52%;
+  ascent-override: 110.78%; descent-override: 35.82%; line-gap-override: 0% }
+@font-face { font-family: "Serif Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; font-weight: 200 900; size-adjust: 85.51%;
+  ascent-override: 121.15%; descent-override: 39.18%; line-gap-override: 0% }
+@font-face { font-family: "Sans Fallback"; src: local("Arial"); font-weight: 100 900; size-adjust: 105.59%;
+  ascent-override: 89.97%; descent-override: 21.31%; line-gap-override: 0% }
 :root {
   color-scheme: light;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Public Sans", sans-serif;
+  --serif: "Source Serif 4", "Serif Fallback", Georgia, serif;
+  --sans: "Public Sans", "Sans Fallback", sans-serif;
   --gap: clamp(3rem, 5.3vw, 5.5rem);
   --width: min(87%, 1296px);
   --paper: #faf8f2;
