@@ -56,6 +56,8 @@ I joined FasterOutcomes as part-time CTO in March 2024. We had 12 weeks to build
 
 At Uber, I built ELLE, an award-winning AI decision engine for privacy and security reviews. I also led enterprise AI work at BayRockLabs. My 25+ years in software and architecture include roles at Canada Life, TD Bank, and The Home Depot Canada.
 
+I’m also the founder of VisionzLab, an AI studio for small and mid-sized businesses.
+
 I hold an M.Sc. in Management and a B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family.
 
 Full profile and CV
@@ -216,11 +218,23 @@ Follow on LinkedIn for updates
 
 ## What is a Centaur CTO?
 
-The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.
+A Centaur CTO is a chief technology officer who combines AI leverage with human judgment. The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.
 
 Drawing on 25+ years in software and architecture, including my work at Uber and FasterOutcomes, I’m writing about coaching people, building trust, making hard tradeoffs, and deciding what should stay in human hands.
 
 Read the definition and glossary
+
+## What will the book cover?
+
+The line between what a CTO hands to AI and what a CTO keeps. First drafts, analysis at scale and pattern-finding can move to AI. Judgment, accountability, hiring and coaching, and the ethics of what gets automated stay with the person in the role.
+
+## Who is it for?
+
+CTOs who want better judgment, stronger teams and more human impact with AI. It is a practical leadership guide.
+
+## Is The Centaur CTO out yet?
+
+Not yet. I’m still writing it. I post updates on LinkedIn, and the essays cover some of the same ground.
 
 ## About the author
 

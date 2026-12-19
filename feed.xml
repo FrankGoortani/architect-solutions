@@ -18,7 +18,7 @@
       <link>https://architect.solutions/writing/repo-channel-protocol.html</link>
       <guid isPermaLink="true">https://architect.solutions/writing/repo-channel-protocol.html</guid>
       <pubDate>Thu, 12 Nov 2026 20:00:00 -0500</pubDate>
-      <description>How people and AI agents from different platforms can coordinate through one GitHub repository, which always-on agents can take part, and the open Repo Channel Protocol.</description>
+      <description>How people and AI agents from different platforms can coordinate through one GitHub repository, and the open Repo Channel Protocol.</description>
     </item>
     <item>
       <title>“95% Accurate” Is Not a Number Until You Know What Was Counted</title>
@@ -32,7 +32,7 @@
       <link>https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html</link>
       <guid isPermaLink="true">https://architect.solutions/writing/human-in-the-loop-is-a-claim-you-have-to-test.html</guid>
       <pubDate>Thu, 05 Nov 2026 16:49:39 -0500</pubDate>
-      <description>When a company says a human reviews every AI output, you have learned that a review step exists, not that it catches anything. Five tests that tell the difference.</description>
+      <description>When a company says a human reviews every AI output, you know a review step exists, not that it catches anything. Five tests that tell the difference.</description>
     </item>
     <item>
       <title>What Is a Centaur CTO?</title>

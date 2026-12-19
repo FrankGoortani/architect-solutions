@@ -198,7 +198,7 @@ footer nav { flex-wrap: wrap; gap: .25rem 1.5rem }
 .back .icon { transform: rotate(180deg) }
 .hero-subheadline { font: 400 clamp(1.3rem, 2vw, 1.65rem)/1.45 var(--serif); color: var(--muted); max-width: 62ch }
 .hero-byline { margin-top: 1.75rem; font-size: 1rem }
-.hero-byline a, .prose a { text-decoration: underline; text-decoration-thickness: 1px }
+.hero-byline a, .prose a, .author p a { text-decoration: underline; text-decoration-thickness: 1px }
 .prose { font: 400 clamp(1.18rem, 1.5vw, 1.35rem)/1.65 var(--serif); margin-bottom: var(--gap); overflow-wrap: anywhere }
 .reading .prose { border-top: 1px solid var(--rule); padding-top: 2.5rem }
 .prose > * + * { margin-top: 1.2em }

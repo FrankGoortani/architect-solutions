@@ -24,30 +24,81 @@
   </script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Book",
-        "@id": "https://architect.solutions/#book",
-        "name": "The Centaur CTO: Leading with AI to Be More Human",
-        "url": "https://architect.solutions/book/",
-        "author": {"@type": "Person", "@id": "https://goortani.com/#person", "name": "Frank Goortani", "url": "https://goortani.com/"},
-        "inLanguage": "en",
-        "genre": "Business & Leadership",
-        "about": ["Technology leadership", "Artificial intelligence", "Chief technology officer"],
-        "description": "A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Now being written."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://architect.solutions/#book",
+      "name": "The Centaur CTO: Leading with AI to Be More Human",
+      "url": "https://architect.solutions/book/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://goortani.com/#person",
+        "name": "Frank Goortani",
+        "url": "https://goortani.com/"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://architect.solutions/book/#webpage",
-        "url": "https://architect.solutions/book/",
-        "name": "The Centaur CTO: Leading with AI to Be More Human",
-        "isPartOf": {"@id": "https://architect.solutions/#website"},
-        "mainEntity": {"@id": "https://architect.solutions/#book"}
+      "inLanguage": "en",
+      "genre": "Business & Leadership",
+      "about": [
+        "Technology leadership",
+        "Artificial intelligence",
+        "Chief technology officer"
+      ],
+      "description": "A practical leadership guide for CTOs who want better judgment, stronger teams, and more human impact with AI. Now being written."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://architect.solutions/book/#webpage",
+      "url": "https://architect.solutions/book/",
+      "name": "The Centaur CTO: Leading with AI to Be More Human",
+      "isPartOf": {
+        "@id": "https://architect.solutions/#website"
+      },
+      "mainEntity": {
+        "@id": "https://architect.solutions/#book"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://architect.solutions/book/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Centaur CTO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Centaur CTO is a chief technology officer who combines AI leverage with human judgment. The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment. Drawing on 25+ years in software and architecture, including my work at Uber and FasterOutcomes, I’m writing about coaching people, building trust, making hard tradeoffs, and deciding what should stay in human hands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will the book cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The line between what a CTO hands to AI and what a CTO keeps. First drafts, analysis at scale and pattern-finding can move to AI. Judgment, accountability, hiring and coaching, and the ethics of what gets automated stay with the person in the role."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is it for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CTOs who want better judgment, stronger teams and more human impact with AI. It is a practical leadership guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is The Centaur CTO out yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. I’m still writing it. I post updates on LinkedIn, and the essays cover some of the same ground."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <script defer src="../assets/js/analytics.js"></script>
 </head>
@@ -91,9 +142,15 @@
     </section>
     <section class="prose book-text">
       <h2>What is a Centaur CTO?</h2>
-      <p>The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.</p>
+      <p>A Centaur CTO is a chief technology officer who combines AI leverage with human judgment. The best CTOs will not be the ones who automate the most work. They will be the ones who combine AI leverage with human judgment.</p>
       <p>Drawing on 25+ years in software and architecture, including my work at Uber and FasterOutcomes, I’m writing about coaching people, building trust, making hard tradeoffs, and deciding what should stay in human hands.</p>
       <p><a href="../centaur-cto/">Read the definition and glossary <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></p>
+      <h2>What will the book cover?</h2>
+      <p>The line between what a CTO hands to AI and what a CTO keeps. First drafts, analysis at scale and pattern-finding can move to AI. Judgment, accountability, hiring and coaching, and the ethics of what gets automated stay with the person in the role.</p>
+      <h2>Who is it for?</h2>
+      <p>CTOs who want better judgment, stronger teams and more human impact with AI. It is a practical leadership guide.</p>
+      <h2>Is The Centaur CTO out yet?</h2>
+      <p>Not yet. I’m still writing it. I post updates on LinkedIn, and the <a href="../writing/">essays</a> cover some of the same ground.</p>
       <h2>About the author</h2>
       <p>Frank Goortani has been full-time CTO at FasterOutcomes since June 2025, focused on production LLM systems for legal and healthcare workflows, AI governance, and engineering leadership. Previously, he was a Solution Architect at Uber, where he built ELLE, an AI decision engine that cut manual privacy review time by roughly 70% across millions of decisions.</p>
       <p><a href="https://goortani.com/">Full profile <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
