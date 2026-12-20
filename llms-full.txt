@@ -16,11 +16,17 @@ URL: https://architect.solutions/
 
 I’m Frank Goortani, CTO at FasterOutcomes. I write about building AI systems and leading the engineering teams behind them.
 
-Read the essays The Centaur CTO
+How to test human review The Centaur CTO
 
 ## Selected essays
 
 All writing
+
+### “Human in the Loop” Is a Claim You Have to Test
+
+A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
+
+Nov 5, 2026
 
 ### “Cost per Request” Is Not a Unit Cost
 
@@ -33,12 +39,6 @@ Nov 27, 2026
 An accuracy figure in an AI pitch hides five choices: the denominator, the test set, the definition of success, the cost of the misses, and who did the work.
 
 Nov 12, 2026
-
-### “Human in the Loop” Is a Claim You Have to Test
-
-A review step on a slide is not a control. Five tests, most of which can be run in one meeting, show whether the humans actually catch anything.
-
-Nov 5, 2026
 
 ## The Centaur CTO
 
@@ -64,7 +64,21 @@ Full profile and CV
 
 ## Get in touch
 
-I speak about AI leadership, production LLM systems, and scaling engineering teams. I’m also open to board and advisory seats at AI-first companies.
+I speak about AI leadership, production LLM systems, and scaling engineering teams. Two talks based on my essays:
+
+### Who Catches the AI’s Mistakes?
+
+For executives, boards and investors who rely on “a person reviews it.” You leave with five tests that show whether the review catches anything, most of which fit in one meeting.
+
+### What One Finished Piece of AI Work Costs
+
+For CTOs, founders and finance leaders. You leave with a way to work out the cost of one accepted outcome, including reruns, human review and rejected work.
+
+Invite me to speak
+
+I’m also open to board and advisory seats at AI-first companies.
+
+Ask about a board or advisory seat
 
 frank@goortani.com
 
@@ -231,6 +245,20 @@ The line between what a CTO hands to AI and what a CTO keeps. First drafts, anal
 ## Who is it for?
 
 CTOs who want better judgment, stronger teams and more human impact with AI. It is a practical leadership guide.
+
+## Try this: who could have stopped it?
+
+Pick one piece of AI-assisted work your team shipped last week: a code change, a customer reply, a report. Suppose it was wrong in one important place. Sit down with the person who reviewed it and answer four questions.
+
+- Who would have caught it? Name a person, not a role or a step in a process.
+
+- What did they know? Could they see the source beside the AI’s answer, and did they know what a wrong answer looks like?
+
+- How much time did they have? Compare the minutes they spent with the minutes a real check takes.
+
+- Could they stop it? Find out what happens when they say no, and whether the work waits for their answer.
+
+If any answer is “nobody” or “I’m not sure,” fix that before you let AI do more of this work. To go further, five tests for a human-review claim shows how to measure what your reviewers catch.
 
 ## Is The Centaur CTO out yet?
 

@@ -166,6 +166,14 @@ footer nav { flex-wrap: wrap; gap: .25rem 1.5rem }
 .author img { width: 75%; justify-self: center; filter: grayscale(1) }
 .contact { align-items: baseline }
 .contact p { margin-top: 0 }
+.contact div > p + p { margin-top: .6rem }
+.contact .text-link { margin-top: 0 }
+.contact .text-link + *, .contact p:has(.text-link) + p:not(:has(.text-link)) { margin-top: 1.6rem }
+.talks { list-style: none; padding: 0; margin: 1.4rem 0 1.2rem }
+.talks li { border-top: 1px solid var(--rule); padding-block: 1.1rem }
+.talks h3 { font-size: clamp(1.3rem, 1.7vw, 1.6rem); line-height: 1.2 }
+.talks p { margin-top: .4rem }
+.talks p a { text-decoration: underline; text-decoration-thickness: 1px }
 .connect-link { display: inline-block; font: 500 clamp(1.5rem, 2.5vw, 2.25rem) var(--serif); margin-top: 1rem }
 
 /* Essays */
