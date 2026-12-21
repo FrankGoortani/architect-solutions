@@ -42,3 +42,7 @@ Then open `http://localhost:8000`. Check desktop and mobile widths, navigation, 
 ## Feeds
 
 After editing any page, run `python3 tools/build_feeds.py`. It rebuilds `feed.xml` (RSS of the essays) and `llms-full.txt` (full text of every sitemap page), and adds the RSS `<link>` to pages that lack it.
+
+## Adding an essay
+
+`python3 tools/add_essay.py essay.md --topic "AI Diligence"` turns a Markdown file into an essay page, adds it to the writing index, `sitemap.xml` and `llms.txt`, and runs `build_feeds.py`. Do not copy a page by hand.

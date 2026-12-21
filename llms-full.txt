@@ -282,6 +282,22 @@ RSS feed
 
 Essays and field notes on production AI, engineering teams, and the decisions CTOs make.
 
+Board Decisions
+
+## Every Rented AI Model Has an End Date
+
+A board that depends on a vendor’s model should know whether the company can prove a replacement in less time than the vendor gives it.
+
+Dec 19, 2026
+
+Leadership
+
+## Zero Reported AI Mistakes Is Not a Clean Record
+
+Your team can only learn from the AI misses someone says out loud. A leader has to get them said, written down and turned into better checks.
+
+Dec 10, 2026
+
 AI Diligence
 
 ## “Cost per Request” Is Not a Unit Cost
@@ -979,6 +995,344 @@ The question is not whether to distrust founders. It is that the claim is testab
 Ask once, plainly: “If the model were wrong on 3% of today’s items, how would we know, and who would find out first?”
 
 If the answer starts with a person, ask how many of them, and how many seconds each. If it starts with a dashboard, ask what the dashboard measures independently of the people it is watching. If it starts with “we would hear from customers,” you have found where the control actually lives.
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# Zero Reported AI Mistakes Is Not a Clean Record
+
+URL: https://architect.solutions/writing/zero-reported-ai-mistakes-is-not-a-clean-record.html
+
+All writing
+
+# Zero Reported AI Mistakes Is Not a Clean Record
+
+Your team can only learn from the AI misses someone says out loud. A leader has to get them said, written down and turned into better checks.
+
+By Frank Goortani · December 10, 2026 · Also on Medium
+
+TL;DR: When a person catches a wrong AI answer, fixes it and moves on, the work is fine and the team learns nothing. If you hear about no AI mistakes, you have learned about your reporting, not your quality. Keep a short miss record, state in advance what is safe to report, respond to the first reports with care, and turn repeated misses into a changed instruction, a new check or a task AI no longer does alone.
+
+Picture an ordinary afternoon. Someone on your team asks an AI tool for a draft: a piece of code, a customer reply, a summary of feedback. The draft is mostly right and wrong in one important place. They spot it, correct it and send the result.
+
+That is good work. It is also a lesson only one person received. The next person will meet the same error without warning, and may be tired, new or in a hurry.
+
+## Where do AI mistakes go?
+
+By a “miss” I mean any AI output that a person had to reject or materially change, or that got past the checks and caused a problem. Most never reach a leader, because they leave by one of four exits.
+
+Exit What happens What the team loses
+
+Silent fix The person corrects it and ships The pattern, and a case to test against
+
+Shrug “The model is bad at that” The cause: missing context, a vague request or the wrong task
+
+Cover The person worries it reflects on them and says nothing The near-miss, and any honest view of how checking works
+
+Escape Nobody catches it until a customer or colleague does Time, trust and often the trail back to what happened
+
+Only the last exit is loud. A leader who hears only about escapes sees the most expensive part of the picture and misses the rest.
+
+## Why would a capable person keep a miss to themselves?
+
+Because reporting it can look like admitting one of two things: that they relied on the tool, or that they cannot use it well.
+
+The fear has been measured, with limits. GoTo, a software company, published results from a survey of 2,500 workers and IT decision-makers in 10 countries, fielded from November 2025 to January 2026. It reports that 83% of employees worry they could be blamed or even fired for an AI mistake. It also reports that 25% say it feels safer to blame AI than to admit their own error, and that 14% say they reported AI errors to a manager or leader and were told to stay quiet about them. This is a vendor’s survey and it records what people say, not what they do. I would not build a business case on the exact figures. I would take the question seriously.
+
+Older research explains why the question matters. Amy Edmondson’s study of 51 work teams in a manufacturing company looked at psychological safety, meaning a shared belief that the team is safe for interpersonal risk taking, such as asking for help or admitting an error. It went with more learning behavior, and that learning behavior was the link to team performance. The study long predates generative AI, so applying it here is my argument rather than its finding. AI adds a kind of error that is easy to hide (“I did not check it”) and easy to push onto the tool.
+
+## Why can’t a usage dashboard tell you this?
+
+A dashboard can count prompts, active users, pull requests and documents produced. None of those says how often a person had to rescue the output, or what would have happened if they had not.
+
+Checking is where the value is decided. In Stack Overflow’s 2026 Developer Survey, 48% of 14,304 respondents to the trust question said they trust AI output when they can easily verify it. Only 6.6% said they trust it for many tasks, including important work decisions. Microsoft researchers define overreliance as users accepting incorrect AI output. In internal studies of AI tools they found that people tended to trust the output and were not inclined to verify it. Two of their three design goals are about verification: signal when to check, and make checking easier.
+
+Your miss record shows where checking is hard in your own work.
+
+It also feeds the system. In my essay on production LLM systems, I argue for a ground-truth set: a collection of real cases with known good answers, including the awkward ones, that every change is scored against. A miss that a person fixed is a candidate for that set. Fix it silently and you have thrown away a test case someone already paid for.
+
+## What should a miss record hold?
+
+Keep it small enough to fill in within about two minutes. A shared document or a tagged channel is enough to start. Do not buy a tool for this.
+
+Field Question Illustrative entry
+
+Task What was AI asked to do? Summarize feature requests from a customer thread
+
+Miss What was wrong? Merged two different requests into one
+
+Catch How was it found, and when? A reviewer opened the source thread before planning
+
+If missed What would it have cost? The wrong item on the roadmap
+
+Likely cause Context, instruction, task choice or check? Instruction never asked for sources
+
+Change What is different next time, and who does it? Each summary line links to its source; author owns it
+
+The example is invented to show the shape.
+
+Two fields do most of the work. Catch tells you which of your checks are real. Change separates a record from a complaint box. If a month of entries produces no changed instruction, check or task boundary, people will stop writing them, and they will be right to.
+
+Set the threshold so the record stays useful. A typo is not a miss. A confident wrong fact, an invented source, code that passes a weak test while doing the wrong thing, or a summary that drops the one dissenting point all qualify. Keep sensitive data out of the entry; describe it instead.
+
+## How do you make reporting safe without removing ownership?
+
+Write the terms down before the first entry. “We have a blameless culture” is a slogan until someone can read what it covers.
+
+Aviation offers a useful model. NASA runs the Aviation Safety Reporting System, where reports are stripped of identifying details and the regulator does not use them for enforcement, with exceptions for accidents and criminal offenses. A reporter who files within 10 days can also have certain penalties waived, if conditions are met, including that the violation was inadvertent. The protection is specific. It has limits, and people can read them in advance.
+
+Your version can fit in a few lines. For example:
+
+- Reporting a miss you caught is never counted against you. It counts as good review.
+
+- A miss that escaped gets examined for what let it through: the instruction, the check, the time pressure, the task choice.
+
+- You still own your output. The record does not move accountability to the tool.
+
+- Deliberately skipping an agreed check, or putting restricted data into an unapproved tool, is a separate conversation.
+
+- Entries are not used as scores in performance reviews, and nobody is ranked by how many they file.
+
+The third and first lines belong together. On my Centaur CTO page I put it this way: humans own the output, and output that looks wrong, risky or unclear is a quality signal, not an embarrassment. A team needs both. Ownership without safety produces silence. Safety without ownership produces carelessness.
+
+## What should you say when someone reports one?
+
+Your first few responses set the policy more firmly than the written terms do. People watch what happens to the first person who speaks.
+
+You hear A response that closes the door A better response
+
+“It invented a source and I nearly used it.” “You should have checked.” “What made you check? Can we make that step standard?”
+
+“I accepted it and it was wrong.” “Be more careful.” “What would have made checking easy at that moment?”
+
+“It keeps getting this wrong.” “Then stop using it.” “What context is it missing? Should a person own this step for now?”
+
+“I rewrote the whole thing.” “So AI saved no time?” “Which kinds of task are like this? Let’s write that down.”
+
+“Nothing to report.” “Great.” “Which outputs did you check this week, and how?”
+
+Go first. Report a miss of your own in the first week, including how close you came to using it. It costs you little and shows the team that the record is for everyone.
+
+Use the same two questions in one-on-ones: What did you verify? What did the tool get wrong? They coach judgment, and they work for strong users as well as hesitant ones. The person who trusts too much needs a cheaper, clearer check. The person who avoids AI needs a low-risk task where a wrong answer is easy to catch.
+
+## How should you read the record after four weeks?
+
+Do not set a target for the number of entries. A count can go up because trust improved or because quality dropped, so read the content.
+
+Pattern What it may mean What to do
+
+Almost no entries Reporting feels risky or pointless, or nobody is checking Ask people to show one recent check; repeat the terms
+
+Same miss twice The first entry led to no change Name an owner and a date for the fix
+
+Most misses caught late Checks sit too far from the work Move a check earlier, or ask for sources with the output
+
+Misses cluster in one task AI is being used past what you can verify Narrow the task or require a person’s review
+
+One person files most One careful reviewer, or one safe voice Learn their method; ask others what stops them
+
+Entries are all trivial The serious ones are still private Check your last responses to bad news
+
+An escape with no earlier entry A blind spot in the checks Add the case to your test set and review the check
+
+An empty record is not proof of a problem either. A narrow, well-checked task may produce few misses. The difference is whether the team can show you how it knows.
+
+## What should a founder do this month?
+
+Before you let AI do more work with less checking, run the record for four weeks:
+
+- Write the five or so lines of terms and read them to the team.
+
+- Start the record with the six fields above.
+
+- File the first entry yourself.
+
+- Spend 20 minutes a week on it: pick one pattern and change one thing.
+
+- At the end, decide task by task: widen AI’s role where misses are caught early and cheaply, hold it where they are not, and pull it back where nobody can tell.
+
+Step five is the decision the record exists to support. Adoption figures tell you people are using AI. They cannot tell you which work is ready to be trusted to it.
+
+## The takeaway
+
+In production AI, a quiet error log means little until you know what writes to it. A team is no different. The useful question is not whether the tools make mistakes. It is whether those mistakes reach someone who can change the instruction, the check or the task.
+
+So ask yourself: when did someone last tell you what the AI got wrong, and what changed because they did?
+
+Sources
+
+- GoTo, release on The Pulse of Work in 2026, research with Workplace Intelligence, as republished by IT Supply Chain.
+
+- Amy Edmondson, “Psychological Safety and Learning Behavior in Work Teams”, Administrative Science Quarterly, 1999.
+
+- Stack Overflow, 2026 Developer Survey: AI.
+
+- Microsoft, Fostering Appropriate Reliance on GenAI: Lessons Learned, 2025.
+
+- NASA, Aviation Safety Reporting System: immunity policies.
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# Every Rented AI Model Has an End Date
+
+URL: https://architect.solutions/writing/every-rented-ai-model-has-an-end-date.html
+
+All writing
+
+# Every Rented AI Model Has an End Date
+
+A board that depends on a vendor’s model should know whether the company can prove a replacement in less time than the vendor gives it.
+
+By Frank Goortani · December 19, 2026 · Also on Medium
+
+TL;DR: The AI models most companies build on are rented, and vendors retire them on their own schedules. Moving to a new one is more than changing a name in the code. Someone has to show that the new model still does the job. For every AI capability that matters, ask for two numbers: the shortest notice the vendor promises, and the time your team needs to test, fix, approve and release a replacement. If the second is longer than the first, or nobody has measured it, you are carrying a risk that nobody decided to accept.
+
+Most AI approvals describe what a system will do. Few say how long the thing underneath it will exist.
+
+If your product or process calls a model that a vendor hosts, you do not control the answer. You can negotiate it, plan for it and watch it. You cannot assume it away.
+
+## How much notice do you actually get?
+
+Less than many planning cycles assume, and it differs by vendor, by type of model and by the route you buy it through. These are the published positions as I read them on December 3, 2026. Check the pages again before you rely on them.
+
+OpenAI states minimum notice of at least six months for generally available models and at least three months for specialized variants. Preview models, which are early releases, may get much less, and the page gives two weeks as an example. The minimums apply unless safety or compliance concerns require a faster timeline. Its list of upcoming shutdowns includes the original GPT-5 on December 11, 2026.
+
+Anthropic states at least 60 days’ notice before retiring a publicly released model. After retirement, requests to that model fail. Claude Sonnet 4.5 was marked deprecated on September 30 and retired on Anthropic-operated platforms on November 30. The same page says some partner-operated cloud platforms set their own retirement schedules.
+
+Google’s Gemini API page says the shutdown dates in its table are the earliest possible dates, with the exact date to be communicated in advance.
+
+None of this is bad faith. Vendors replace models because better ones arrive and old ones cost money to run. The board’s problem is narrower: someone else sets a date, and your company has work to finish before it.
+
+## What happens when the date arrives?
+
+It depends, and the difference matters.
+
+In the simple case the request fails. That is painful but visible. Customers or staff notice, an alert fires, and somebody works on it.
+
+The quieter case is a request that keeps succeeding. Google’s page says that API requests to Gemini 2.5 Pro, which had a December 1 shutdown date, are now routed automatically to a different model, Gemini 3.8 Flash, and billed at that model’s rates. This keeps applications running, which many customers will welcome. It also means the thing answering your users can be different from the thing your team tested, while every availability dashboard stays green.
+
+The newer model may well be better on average. Your process does not run on averages. It runs on your documents, your instructions, your edge cases and the format the next system expects. A change in any of those answers is a product change, whether or not anyone in your company chose it.
+
+So ask a plain question about each important system: on the end date, does it stop, or does it carry on with something else? Then ask who would know.
+
+## Why is changing the model more than an engineering task?
+
+Because the old evidence expires with the old model.
+
+When your team approved the system, the approval rested on something: test results, a demonstration, a security review, a privacy assessment, a cost estimate. Each of those was produced with a particular model. Replace the model and each one needs to be confirmed or redone.
+
+That work has steps, and each takes calendar time:
+
+- Find every use. Which systems call this model, including tools bought from suppliers who use it on your behalf?
+
+- Test on your own cases. This needs a set of real examples with known good answers, including the awkward ones. In an earlier essay on production AI systems I argued that a team needs this set before launch. A retirement notice is when you find out whether it exists.
+
+- Fix what moved. Instructions that worked well on one model can need rewriting for the next.
+
+- Recheck the commitments. Cost per task, response time, data handling terms and any promise made to customers.
+
+- Get approvals. Security, privacy, procurement, and sometimes a customer’s own review.
+
+- Release in stages, with a way back. And remember that “back” disappears on the shutdown date.
+
+A team with a good test set and few dependencies might do this in days. A team that has to build the test set first, while also negotiating a contract for the new model, can use up a quarter.
+
+There is early public evidence that teams run late. A September 2026 preprint studied changes in open-source projects that moved off retired models from three vendors. The author estimates that 82 percent of those migrations were committed after the shutdown date, and found model names written directly into the code in 94 percent of migrating applications. Read it with care: it is a single-author preprint, it studies public repositories and not company systems, and the date code is committed is only a proxy for when a team acted. I would not quote the figure as your company’s odds. I would use it as a reason to stop assuming that published notice means timely action.
+
+## What should the board ask to see?
+
+One number per important capability, which I will call the model runway:
+
+Runway margin = shortest notice you are exposed to, minus the time you need to put a proven replacement into use.
+
+Use the vendor’s minimum for that type of model, or whatever longer period your contract actually secures. Use a measured time for the replacement, taken from a real migration or a rehearsal. An estimate from a meeting does not count.
+
+Here is the table to request. The rows are illustrative, not drawn from any company.
+
+Capability that depends on a model Notice floor Measured time to replace Margin At end date Owner Decision
+
+Drafting replies that staff review 6 months 3 weeks About 5 months Requests fail Named person Accept
+
+Automated sorting of incoming requests 60 days 75 days Minus 15 days Requests fail Named person Fund the gap before adding volume
+
+Feature built on a preview model About 2 weeks Not measured Unknown Not confirmed Nobody Do not ship to customers
+
+The decision column is the point. It has only a few honest options:
+
+What the table shows What the board or executive team decides
+
+Comfortable positive margin, rehearsed within the last year Accept the dependency and review it on the normal cycle
+
+Thin margin Fund the slowest step, usually the test set or the approvals
+
+Negative margin Do not expand the use until the gap is closed, or accept the risk in writing with a named executive and a review date
+
+Replacement time not measured Treat the margin as unknown and ask for a rehearsal before the next approval
+
+Nobody can say which model is in use Stop discussing margin and commission the inventory
+
+Accepting a negative margin can be the right call. A process that can run by hand for a month may not justify the engineering spend. What a board should not allow is that choice being made by default, by a team that discovers it on a deadline.
+
+## How do you know the answers are real?
+
+Follow each claim with a request for the artifact.
+
+Question A credible answer includes Treat as a warning
+
+Which exact model does this use, and through which provider or cloud? A current list with version names and the retirement page that applies “We use a leading provider”
+
+What is the next published date that affects us? A date, or a stated floor, and the person who watches it “The vendor will email us”
+
+How would we know a replacement is good enough? A test set from real work, with a pass mark agreed in advance “The new model scores higher on benchmarks”
+
+How long did the last replacement take? Start date, release date and what slowed it down “It is just a configuration change”
+
+What if access ends faster than the notice policy? A tested second option, or a manual procedure someone has practised “That would not happen”
+
+Which suppliers’ products depend on a model on our behalf? Contract terms that require notice of model changes No one has asked them
+
+The fifth question matters because minimum notice is a policy with conditions, and access can change for reasons that have nothing to do with model quality: terms, regulation, a dispute or an outage.
+
+A second provider is not free insurance. It costs money to keep tested, and an untested fallback is a hope written into an architecture diagram. Buy that option for the processes where stopping is unacceptable. For the rest, a measured replacement time and a manual procedure may be enough.
+
+## What can you do in the next 30 days?
+
+- Name the three AI-dependent processes that would hurt most if they stopped or changed behaviour.
+
+- For each, record the exact model, the route you buy it through and the notice that applies.
+
+- Pick one and rehearse a replacement end to end, short of releasing it. Record elapsed days, not effort hours.
+
+- Bring the margin to the executive team or the relevant committee, with a proposed decision.
+
+- Add one line to future AI approvals: no new material dependency without an owner and a runway figure, even if the figure is “unknown, rehearsal due by this date.”
+
+Who maintains the table matters less than who reads it. Engineering can produce the dates and run the rehearsal. Deciding how much exposure is acceptable belongs to the people who answer for the business process.
+
+## The takeaway
+
+A production AI system is a set of promises tested against one particular model. The model will be retired. The question for a board is whether the company can renew those promises before someone else’s deadline.
+
+Pick your most important AI-dependent process. How many days would it take to prove its replacement, and when was that last measured?
+
+Sources
+
+- OpenAI, API deprecations, read December 3, 2026.
+
+- Anthropic, Model deprecations, read December 3, 2026.
+
+- Google, Gemini API deprecations, read December 3, 2026.
+
+- Hyungjin Lukas Kim, “When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications”, arXiv preprint, September 2026.
+
+- Frank Goortani, Production LLM Systems: What CTOs Need to Know.
 
 Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
 

@@ -7,6 +7,20 @@
     <description>Essays on production AI systems and engineering leadership by Frank Goortani.</description>
     <language>en</language>
     <item>
+      <title>Every Rented AI Model Has an End Date</title>
+      <link>https://architect.solutions/writing/every-rented-ai-model-has-an-end-date.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/every-rented-ai-model-has-an-end-date.html</guid>
+      <pubDate>Sat, 19 Dec 2026 13:43:39 -0500</pubDate>
+      <description>A board that depends on a vendor’s model should know whether the company can prove a replacement in less time than the vendor gives it.</description>
+    </item>
+    <item>
+      <title>Zero Reported AI Mistakes Is Not a Clean Record</title>
+      <link>https://architect.solutions/writing/zero-reported-ai-mistakes-is-not-a-clean-record.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/zero-reported-ai-mistakes-is-not-a-clean-record.html</guid>
+      <pubDate>Thu, 10 Dec 2026 14:52:48 -0500</pubDate>
+      <description>Your team can only learn from the AI misses someone says out loud. A leader has to get them said, written down and turned into better checks.</description>
+    </item>
+    <item>
       <title>“Cost per Request” Is Not a Unit Cost</title>
       <link>https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html</link>
       <guid isPermaLink="true">https://architect.solutions/writing/cost-per-request-is-not-a-unit-cost.html</guid>
