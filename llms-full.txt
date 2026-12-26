@@ -56,7 +56,7 @@ I joined FasterOutcomes as part-time CTO in March 2024. We had 12 weeks to build
 
 At Uber, I built ELLE, an award-winning AI decision engine for privacy and security reviews. I also led enterprise AI work at BayRockLabs. My 25+ years in software and architecture include roles at Canada Life, TD Bank, and The Home Depot Canada.
 
-I’m also the founder of VisionzLab, an AI studio for small and mid-sized businesses.
+I’m also the founder of VisionzLab.
 
 I hold an M.Sc. in Management and a B.Sc. in Computer Software Engineering from AmirKabir University. I live in Aurora, Ontario with my family.
 
