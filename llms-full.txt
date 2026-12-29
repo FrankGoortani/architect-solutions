@@ -282,6 +282,14 @@ RSS feed
 
 Essays and field notes on production AI, engineering teams, and the decisions CTOs make.
 
+Leadership
+
+## AI Usage Is an Input, Not a Performance Rating
+
+Year-end reviews are starting to count how much people use AI. Usage is the one number AI makes easy to inflate. Rate what people delivered and the judgment behind it.
+
+Dec 29, 2026
+
 Board Decisions
 
 ## Every Rented AI Model Has an End Date
@@ -1333,6 +1341,156 @@ Sources
 - Hyungjin Lukas Kim, “When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications”, arXiv preprint, September 2026.
 
 - Frank Goortani, Production LLM Systems: What CTOs Need to Know.
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# AI Usage Is an Input, Not a Performance Rating
+
+URL: https://architect.solutions/writing/ai-usage-is-an-input-not-a-performance-rating.html
+
+All writing
+
+# AI Usage Is an Input, Not a Performance Rating
+
+Year-end reviews are starting to count how much people use AI. Usage is the one number AI makes easy to inflate. Rate what people delivered and the judgment behind it.
+
+By Frank Goortani · December 29, 2026 · Also on Medium
+
+TL;DR: AI use is moving into performance reviews this cycle. Putting it there is reasonable. Scoring it is a mistake. Usage measures what a person put in, and AI makes input nearly free to produce. Two engineers can show the same usage and the same volume of shipped work while one leaves the team a month of rework. Keep usage as context and as a team-level adoption signal. Rate individuals on outcomes, on four habits that AI makes easy to skip (framing the problem, verifying the output, keeping the solution simple, owning the result), and on how they help the team use AI well. The criteria list below is ready to adapt before your reviews go out.
+
+December is when many companies write next year’s performance criteria. This year many of them will add a line about AI. How that line is worded will shape how your team works for the next twelve months.
+
+## Why is AI showing up in reviews now?
+
+Because leaders paid for the tools and want to see them used. The trend is no longer anecdotal.
+
+Fortune reported on December 7 that managers at the security company Mimecast now factor AI into reviews. About half of its employees have set AI growth goals, such as a fluency certification. The same piece is careful about what Mimecast does not count: its AI lead said the company doesn’t reward people for how much they use AI or for the time it saves them. Bonuses are tied partly to company outcomes that are very hard to reach without rethinking work around AI. Mimecast does still watch usage closely: according to the same report, AI agents send managers regular reports on each employee’s AI use and token efficiency. So even a company that says it rewards outcomes ends up with a usage feed next to every name, and has to decide how much weight that feed gets.
+
+Earlier this year, Fortune also reported on “Claudeonomics”, a dashboard a Meta employee built that ranked the top 250 users of AI tokens (the units AI vendors bill by) and handed out titles like “Token Legend”. It came down two days after it was reported. The same article notes that Meta’s 2026 reviews emphasize “AI-driven impact”.
+
+So there are two ways to write the AI line. One rates how much a person used AI. The other rates what the person achieved, with AI as one of the ways they got there. The first is easier to measure. The second is the one worth paying for.
+
+## What goes wrong when you rate usage?
+
+The usual thing that happens when a measure becomes a target: people raise the measure.
+
+Usage is unusually easy to raise. A person can ask for five drafts instead of one, let an agent run in a loop, or route trivial work through a model. None of that is dishonest, and all of it shows up as adoption. DORA, Google’s long-running research program on software delivery, calls token counts a vanity metric in the same family as lines of code and commit counts. Its guidance is blunt: measure AI’s effect at the team or use-case level, because individual usage scores do harm.
+
+The deeper problem is what usage hides. Picture two engineers who each doubled their shipped work this year with heavy AI use. One used it to try three designs, test the edge cases and ship something the team can maintain. The other accepted the first plausible answer every time. A usage dashboard and a pull-request count show them as equals. Six months later, one of them has left the team a month of rework.
+
+A review that rewards usage pays for the second engineer’s habits. It tells everyone that the fastest path to a good rating is to generate more and question less, and it never asks what the extra output cost the people who maintain it.
+
+## If not usage, what should an individual rating measure?
+
+The same thing it always should have: valuable, correct work that the team can maintain and trust. What changed is which part of that work is hard.
+
+AI made producing a first draft cheap. Code, tests, documents, plans and summaries arrive in seconds. What it did not make cheap is deciding what to ask for, checking what came back, cutting it down to what the team can run, and standing behind it when it breaks. That is where the difference between people now shows. It is also exactly what a usage count cannot see.
+
+That is the core of the Centaur CTO idea: AI handles speed and drafts, and people keep judgment and accountability. A performance review is where a company says which half it is paying for.
+
+## What does the rewritten criteria list look like?
+
+Here is a version to adapt. Each criterion says what to look for, where the evidence comes from, and what does not count. The evidence is ordinary work records your team already produces. A review should not need a new surveillance tool.
+
+1. Outcomes delivered
+
+- Look for: work that reached users or the business and held up: features in use, problems that stayed solved, commitments met.
+
+- Evidence: release notes, product metrics the person’s work moved, the goals set at the start of the cycle.
+
+- Does not count: volume on its own. More pull requests, documents or tickets closed is activity, not outcome.
+
+2. Framing the problem
+
+- Look for: the person defines what “done” means before generating anything, and states the constraints (cost, security, existing patterns) up front.
+
+- Evidence: design notes, ticket descriptions, the first comment on a pull request explaining the approach.
+
+- Does not count: a polished plan the person cannot explain without the tool.
+
+3. Verifying the output
+
+- Look for: the person treats generated work as a draft to check, not a finished answer. They can say what they tested and what would have slipped through without the check.
+
+- Evidence: tests added with the change, review comments that caught real problems, what they can tell you about the checks they ran.
+
+- Does not count: “it compiled” or “it looked right”.
+
+4. Keeping it simple
+
+- Look for: the person cuts what AI over-builds. They choose the simplest solution that meets the need, even when the generated version is longer and also works.
+
+- Evidence: review discussions, deleted code, designs that someone new could pick up.
+
+- Does not count: complexity presented as skill.
+
+5. Owning the result
+
+- Look for: the person answers for the work whoever or whatever drafted it. They flag where they are least confident without being asked.
+
+- Evidence: incident reviews, how they responded when their change caused a problem.
+
+- Does not count: “the AI wrote that part” as an explanation.
+
+6. Raising the team’s AI practice
+
+- Look for: the person shares prompts, checks and workflows that worked, and warns others about where a tool tends to fail.
+
+- Evidence: internal write-ups, pairing, peers who cite their help.
+
+- Does not count: personal usage rank. DORA’s advice to treat adoption as a team activity, not a contest, applies here.
+
+What moves to team goals, not individual ratings: adoption rates, AI spend, and AI’s effect on delivery. DORA suggests pairing its delivery metrics with measures such as cost per accepted change and rework rate. Those belong to the team and to the leader who runs it.
+
+## What about the person who barely uses AI?
+
+Rate their outcomes like everyone else’s, and coach them on the AI part separately.
+
+A usage quota is the tempting fix, and it backfires. It tells the hesitant person that the goal is to be seen using the tool, so they generate output they don’t trust to hit the number. You get compliance without skill, plus a new source of unchecked work.
+
+The outcome bar handles this better. If expectations rise because the rest of the team works faster with AI, the gap shows up in criterion 1 on its own. That is a fair conversation to have, because it is about results. Mimecast’s approach points the same way: set outcome targets that are hard to reach without changing how the work is done, and don’t dictate how people use the tool.
+
+## What if you use AI to write the review?
+
+Then hold yourself to the standard you are setting for the team.
+
+Many managers already do. In an August 2026 survey by Highwire, a professional development company, 78% of managers said they had used an AI tool to prepare feedback or a review in the past year. Only 16% of individual contributors said they had been told AI played a role in their most recent review. It is a vendor survey of about a thousand U.S. professionals, so treat the exact numbers loosely. The gap is the point.
+
+Three rules cover most of it. Keep identifiable performance details out of tools your company has not approved for employee data. Check every claim the draft makes against what you actually observed, because a model will produce a confident pattern from thin notes. Say that you used it. A review that asks people to own their AI-assisted work cannot be written by a manager who hides theirs.
+
+## What should you do before this review cycle?
+
+- Read your current criteria for usage language. Look for words like “adoption”, “uses AI tools” or “AI-first”. Turn each into an outcome or a judgment behavior from the list above.
+
+- Move adoption and spend to team goals. Track them where they help you plan, not where they set someone’s pay.
+
+- Pick one piece of evidence per criterion. If you cannot name where the evidence for “verifies output” will come from, the criterion is not ready.
+
+- Add two questions to every review conversation. “Which decision in this work was yours and not the tool’s?” and “What did you decide not to build?” The answers tell you more than a dashboard.
+
+- Decide how you will disclose your own AI use in writing reviews, and tell the team before the first one lands.
+
+## The takeaway
+
+AI has made output cheap and judgment scarce. A performance system that counts the cheap thing will get more of it. A system that rates outcomes, and the framing, checking, cutting and owning behind them, will get a team that uses AI well, because using it well is the only way to score.
+
+When your criteria go out this month, read the AI line once more. Would it rate your best engineer above your fastest one?
+
+Sources
+
+- Kristin Stoller, “First companies paid workers more for using AI. Now it’s showing up in performance reviews”, Fortune, December 7, 2026.
+
+- Jacqueline Munis, report on a Meta employee’s AI token dashboard, Fortune, April 9, 2026.
+
+- Evan Conaway, “Finding balance in the era of tokenmaxxing”, DORA, June 2, 2026.
+
+- Jim Wilson, “Should managers be using AI for employee feedback and performance reviews?”, HRD, October 8, 2026 (reporting Highwire’s August 2026 survey).
+
+- Frank Goortani, What Is a Centaur CTO?
 
 Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
 
