@@ -1516,7 +1516,7 @@ All writing
 
 A board can approve one AI system and end up with another, one sensible change at a time. Agree in advance which changes management makes alone, which it reports and which come back to you.
 
-By Frank Goortani · December 30, 2026
+By Frank Goortani · December 30, 2026 · Also on Medium
 
 TL;DR: An AI approval covers a particular system, doing a particular job, checked in a particular way. All of that keeps changing after the meeting. Bringing every change back to the board is unworkable, and bringing none back means the approval slowly stops describing anything. Write the conditions into the approval itself: a short description of what was approved, three tiers of change, a limit on how much small changes can add up, and a date when someone compares the running system with the description.
 
