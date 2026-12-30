@@ -282,6 +282,14 @@ RSS feed
 
 Essays and field notes on production AI, engineering teams, and the decisions CTOs make.
 
+Board Decisions
+
+## An AI Approval Should Say What Voids It
+
+A board can approve one AI system and end up with another, one sensible change at a time. Agree in advance which changes management makes alone, which it reports and which come back to you.
+
+Dec 30, 2026
+
 Leadership
 
 ## AI Usage Is an Input, Not a Performance Rating
@@ -1491,6 +1499,186 @@ Sources
 - Jim Wilson, “Should managers be using AI for employee feedback and performance reviews?”, HRD, October 8, 2026 (reporting Highwire’s August 2026 survey).
 
 - Frank Goortani, What Is a Centaur CTO?
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# An AI Approval Should Say What Voids It
+
+URL: https://architect.solutions/writing/an-ai-approval-should-say-what-voids-it.html
+
+All writing
+
+# An AI Approval Should Say What Voids It
+
+A board can approve one AI system and end up with another, one sensible change at a time. Agree in advance which changes management makes alone, which it reports and which come back to you.
+
+By Frank Goortani · December 30, 2026
+
+TL;DR: An AI approval covers a particular system, doing a particular job, checked in a particular way. All of that keeps changing after the meeting. Bringing every change back to the board is unworkable, and bringing none back means the approval slowly stops describing anything. Write the conditions into the approval itself: a short description of what was approved, three tiers of change, a limit on how much small changes can add up, and a date when someone compares the running system with the description.
+
+A board paper describes a system as it stood on the day it was written. The system does not stay there.
+
+The team rewrites the instructions that tell the model how to behave. A new set of documents is connected. The tool that served one department is offered to three. Staff who checked every answer start checking some of them. Each change has a reason and an owner, and most are improvements.
+
+Then something goes wrong, a director asks “did we approve this?”, and nobody can give a clean answer.
+
+## How does an approved system become a different one?
+
+Here is an illustrative case, not drawn from any company.
+
+A board approves an assistant that drafts replies to supplier payment questions. A person reads every draft before it goes out. The paper says so, and that sentence does a lot of work in the discussion.
+
+- In month two, the team improves the instructions so drafts need fewer edits.
+
+- In month three, it connects contract records so the assistant can explain why a payment is held.
+
+- In month four, reviewers are busy and the drafts are good, so routine replies are checked by sample.
+
+- In month six, routine replies are sent automatically.
+
+- In month eight, the same assistant starts answering customers as well.
+
+No single step looks like a new system. Put the first and last descriptions side by side and they are not the same proposal. The approved one drafted text for a person. The running one speaks for the company, to a wider audience, using records the original review never considered.
+
+Vendor model changes get attention, and they should. But many of the changes that matter most are your own. The ones to watch are:
+
+- Purpose and audience: what it is used for, and who receives the result.
+
+- Authority: whether it suggests, drafts, decides or acts.
+
+- Checking: who reviews output, how much of it, and with what power to stop it.
+
+- Data: what it can read, and what it can write.
+
+- Instructions and models: the prompts (the written instructions given to the model) and the model itself.
+
+- Volume: how much work flows through it, which changes both the cost and the number of errors at the same error rate.
+
+## Why not bring every change back to the board?
+
+Because a good team changes a production system often. In an earlier essay on production AI systems I argued that prompts should be treated as code: versioned, tested against a set of real cases, released gradually, with a way to roll back. That is a discipline for making changes safely, and it is management’s job.
+
+A board that asks to approve each one gets one of two results. Either the work stalls, or the approvals become a formality that nobody reads.
+
+The opposite default is just as poor. “Management will handle changes” gives away a decision without saying which one. Humans remain accountable for what AI does, and accountability needs a line that says where delegation ends.
+
+So the useful question at approval time is narrow: what could change that would make us want to decide again?
+
+## Which changes can management make alone?
+
+Sort them into three tiers before the system launches. This is the artifact to ask for, and it should fit on one page.
+
+Tier 1: management changes it and records it.
+
+- Instruction edits and fixes that pass the agreed test set.
+
+- A newer model from the same provider, on the same data terms, that passes the same tests.
+
+- Volume growth inside an agreed cost and capacity limit.
+
+Tier 2: management changes it and tells the board or committee at the next report.
+
+- A new data source of a sensitivity already approved.
+
+- More users doing the same job, in the same kind of role.
+
+- A new provider that has passed the usual security and privacy review.
+
+- A lower review sample, above the floor set in the approval.
+
+Tier 3: the change waits for a new decision.
+
+- A new purpose, or a new kind of person affected by the output.
+
+- More authority: from drafting to sending, or from recommending to acting.
+
+- Removing a human check, or going below the review floor.
+
+- A more sensitive class of data, or a new ability to change records.
+
+- A test result below the agreed pass mark that the team wants to ship anyway.
+
+These are starting positions, not rules. A company with little at stake can move items down a tier. One whose errors are hard to reverse should move them up. What matters is that the board chose, in writing, before anyone had a deadline.
+
+The page needs three more lines.
+
+- The baseline. Five or six plain sentences: what the system does, for whom, with what data, with what authority, checked how, and who owns it by name. Every later comparison is made against this.
+
+- The accumulation limit. Small changes add up. State a trigger, such as any three Tier 2 changes since the last decision, that sends the whole baseline back for review.
+
+- The expiry date. The approval lapses on a date unless renewed. I would start with twelve months, and shorter for anything that acts on its own.
+
+The expiry idea is not mine alone. Burak Oktenli argued in August that approvals should be tied to a declared version and use, and expire when their evidence does. The addition I would make is the tiers: decide in advance what does not need to come back, so that the things that do are taken seriously.
+
+## Is there a precedent for agreeing changes in advance?
+
+There is a useful one in regulation, though it solves a different problem. Article 43 of the EU AI Act requires a new conformity assessment when a high-risk system that has already been assessed is substantially modified. For systems that keep learning after release, changes that the provider determined in advance and documented at the first assessment do not count as substantial.
+
+That rule is addressed to providers of regulated systems, not to boards, and its high-risk duties are being phased in later. I am not offering a legal reading. The design is what is worth borrowing: describe the permitted changes while you are calm, and treat anything outside them as new.
+
+The voluntary NIST AI Risk Management Framework points the same way. It includes change management in the plans for monitoring a system after deployment, and asks organizations to plan periodic review of risk management, including how often.
+
+## How would you know the running system still matches?
+
+Do not rely on the change log alone. It contains the changes people recognized as changes.
+
+Once a quarter, ask someone who did not build the system to compare what runs today with the baseline. Five checks are enough to start:
+
+- Take ten recent cases and follow each from input to outcome. Did a person see it where the baseline says a person would?
+
+- List what the system can read and change from its actual access settings, not from the design document.
+
+- Ask the users what they use it for. Informal new uses show up here and nowhere else.
+
+- Compare the review rate this month with the rate at approval.
+
+- Count the Tier 2 changes since the last decision.
+
+The result is one of three statements: it matches, it differs inside the permitted tiers, or it differs in a way that needed a decision. The third is not automatically a scandal. It may be a good change that nobody brought forward. Decide on it then, and find out why the tiers did not catch it.
+
+## What should you do about systems already approved?
+
+Most organizations are not starting from zero. The board may not have much to work from either. In the NACD’s 2027 Governance Outlook release, dated December 9, 40% of directors said their organization has a board-reviewed AI governance framework, and 48% said their boards receive regular AI-related risk assessments. The release does not give a respondent count, so treat the figures as a signal.
+
+Start small:
+
+- Pick the one AI system whose failure would hurt most.
+
+- Find the paper that approved it, and write the baseline it implied.
+
+- Write a second baseline describing what runs now.
+
+- Put them side by side and decide on each difference: accept, reverse or investigate.
+
+- Attach the three tiers, the accumulation limit and an expiry date to the accepted version.
+
+If there is no approval paper to find, that is the first finding. Approve the current system deliberately rather than inheriting it.
+
+Then add one line to every future AI proposal: state what management may change without returning, and what voids this approval. A team that cannot answer has not yet worked out what it is asking you to approve.
+
+## The takeaway
+
+Approval is often treated as a moment: the paper is discussed, the vote is taken, the project proceeds. For a system that keeps changing, it works better as a set of conditions that stay true or stop being true.
+
+Take your most important approved AI system. If you read its original board paper to the people who use it today, how many sentences would they correct?
+
+This is a management practice, not legal advice.
+
+Sources
+
+- NACD, 2027 Governance Outlook press release, December 9, 2026.
+
+- NIST, AI RMF Core.
+
+- European Commission AI Act Service Desk, Article 43.
+
+- Burak Oktenli, Your Company Approved An AI System That No Longer Exists, Eurasia Review, August 2026.
+
+- Frank Goortani, Production LLM Systems and What Is a Centaur CTO?
 
 Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
 
