@@ -7,6 +7,13 @@
     <description>Essays on production AI systems and engineering leadership by Frank Goortani.</description>
     <language>en</language>
     <item>
+      <title>Blood, Rattle and the bug that passes every check</title>
+      <link>https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html</link>
+      <guid isPermaLink="true">https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:01:05 -0500</pubDate>
+      <description>What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.</description>
+    </item>
+    <item>
       <title>An AI Approval Should Say What Voids It</title>
       <link>https://architect.solutions/writing/an-ai-approval-should-say-what-voids-it.html</link>
       <guid isPermaLink="true">https://architect.solutions/writing/an-ai-approval-should-say-what-voids-it.html</guid>

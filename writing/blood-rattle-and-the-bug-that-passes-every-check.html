@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Blood, Rattle and the bug that passes every check</title>
+  <meta name="description" content="What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html">
+  <meta property="og:title" content="Blood, Rattle and the bug that passes every check">
+  <meta property="og:description" content="What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.">
+  <meta property="og:image" content="https://architect.solutions/assets/og/writing--blood-rattle-and-the-bug-that-passes-every-check.png">
+  <link rel="canonical" href="https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html">
+  <link rel="alternate" type="application/rss+xml" title="Frank Goortani: essays" href="https://architect.solutions/feed.xml">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add('js'); // before first paint, so the phone menu doesn't collapse late
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html#article",
+    "headline": "Blood, Rattle and the bug that passes every check",
+    "description": "What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.",
+    "url": "https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html",
+    "mainEntityOfPage": "https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html",
+    "datePublished": "2026-12-31T09:01:05-05:00",
+    "dateModified": "2026-12-31T09:01:05-05:00",
+    "author": {
+      "@type": "Person",
+      "@id": "https://goortani.com/#person",
+      "name": "Frank Goortani",
+      "url": "https://goortani.com/"
+    },
+    "publisher": {
+      "@id": "https://goortani.com/#person"
+    },
+    "isPartOf": {
+      "@id": "https://architect.solutions/#website"
+    },
+    "image": "https://architect.solutions/assets/og/writing--blood-rattle-and-the-bug-that-passes-every-check.png",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script defer src="../assets/js/analytics.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Architect.Solutions home">
+      <svg viewBox="0 0 44 40" aria-hidden="true" class="mark">
+        <circle fill="#ed3216" cx="31" cy="10" r="9"/>
+        <path fill="currentColor" d="M2 38V11h40v27h-5V25a6 6 0 0 0-12 0v13h-6V25a6 6 0 0 0-12 0v13Z"/>
+      </svg>
+      Architect.Solutions
+    </a>
+    <nav id="navigation" aria-label="Main">
+        <a href="../writing/">Writing</a>
+        <a href="../book/">Book</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden aria-label="Switch to dark mode">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
+  </header>
+
+  <main id="main-content" class="reading">
+    <section class="article-title">
+      <div>
+        <a class="back" href="../writing/">All writing <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <h1>Blood, Rattle and the bug that passes every check</h1>
+        <p class="hero-subheadline">What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.</p>
+        <p class="hero-byline">By <a href="https://goortani.com/" rel="author">Frank Goortani</a> · <time datetime="2026-12-31">December 31, 2026</time></p>
+      </div>
+    </section>
+    <section>
+      <div class="prose">
+        <p>Buried in the documentation for Anthropic’s Rattle is a wonderfully uncomfortable observation about a program that copies files.</p>
+        <p>Imagine you run it. It empties the destination file. Then it hangs forever.</p>
+        <p>That behaviour is consistent with what the team proved about the program.</p>
+        <p>The <a href="https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/README.md">authors point this out themselves</a>. They’re describing a limit of the proof. They haven’t reported that the program actually does this. The distinction matters. A guarantee about the result when a program finishes leaves open the question of whether it ever finishes.</p>
+        <p>I’d happily spend half an engineering interview on that example. Especially now that the candidate can bring a coding agent.</p>
+        <h2>Two bets on what agents need</h2>
+        <p><a href="https://blood-lang.org/">Blood</a>, from Anomaly, the team behind OpenCode, and <a href="https://github.com/anthropics/rattle">Rattle</a>, from Anthropic, often get grouped together as languages for AI agents. That description is useful up to a point. Both are general-purpose languages. A person can write either one.</p>
+        <p>What makes them interesting together is how differently they answer a question every team using coding agents eventually runs into.</p>
+        <p><strong>Once the agent has made a change, what would convince you to keep it?</strong></p>
+        <p>Blood makes it cheap to catch the agent being wrong. Rattle lets you ask the agent to establish why a particular claim must be true. Those are complementary bets, and I’d put them to work in different places.</p>
+        <h2>Blood makes failure cheap enough to use</h2>
+        <p>My favourite example in <a href="https://github.com/anomalyco/blood/blob/dev/README.md">Blood’s documentation</a> is a pagination bug. A function divides the number of rows by 25 and rounds down. The test asks whether the resulting pages have room for every row.</p>
+        <p>The test finds a failure at 535 rows. Blood whittles it down to one.</p>
+        <p>One row. Zero pages.</p>
+        <p>That’s a very good bug report. You can see the mistake before you’ve opened the implementation. The tool also hands you a command to reproduce it. An agent can run that command, change the function and try again without asking anyone to reconstruct the original failure.</p>
+        <p>There’s a second design choice I like even more. In Blood, a function can declare that it needs the filesystem or a clock. A test can supply an in-memory filesystem in place of the real one. This is a form of typed effects. It brings a dependency you might otherwise discover several calls down into the function’s signature.</p>
+        <p>Imagine asking an agent to fix an export that sometimes leaves an empty file. You want it to reproduce a failed write without touching a customer’s directory. Having a standard way to substitute the filesystem makes that investigation easier. It also makes the dependency visible to the person reviewing the change.</p>
+        <p>Experienced engineers already do versions of this in other languages. Blood’s bet is that the language and tools should make it routine across an entire codebase. That’s particularly appealing when the developer making the next change may have arrived in the repository thirty seconds ago.</p>
+        <p>The losing move would be to mistake a good test environment for a faithful one. An in-memory filesystem can model exactly the failure you anticipated and omit the messy behaviour that caused the incident. Even Blood’s model checker, which can explore every reachable state in a finite model, can only explore the world you described.</p>
+        <h2>Rattle asks for a stronger receipt</h2>
+        <p>Consider a line of code that reads an item from a list. What happens if the requested position is past the end?</p>
+        <p>In <a href="https://github.com/anthropics/rattle#overview">Rattle’s vector example</a>, the caller must establish that the index is valid. In return, the accessor guarantees that it gives back the element at that position. The implementation can skip a runtime bounds check because the caller has already discharged that obligation.</p>
+        <p>Rattle expresses those agreements through <code>requires</code> and <code>ensures</code>, using a proof assistant called AnTT. The <a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md">compiler</a> handles some routine obligations automatically. More difficult ones take additional proof work. Anthropic’s wager is that increasingly capable models can take on more of that labour.</p>
+        <p>The payoff gets interesting when you want to replace code that already works. Anthropic <a href="https://github.com/anthropics/rattle#demos">demonstrates three implementations of a decompressor</a> against a shared specification. Think about what that buys an engineering team. An agent can try a radically different implementation while the agreement about correct behaviour stays put.</p>
+        <p>That’s where I’d spend the proof budget. A stable, widely reused component with expensive failure modes can justify considerable work up front. I’d have a much harder time justifying it for a product feature whose intended behaviour changed twice during lunch.</p>
+        <p>And I’d still read the fine print. Rattle’s formal reasoning starts at the compiler’s intermediate representation. The translation from the source an engineer reads into that representation remains trusted. Beyond that technical boundary sits the much more familiar problem from our file-copy example. Someone has to notice that the agreement left out finishing the job.</p>
+        <h2>What I’d borrow on Monday</h2>
+        <p>Blood is in early pre-alpha and documents gaps in its ownership checker. Anthropic describes Rattle as an unmaintained research preview. Neither project’s documentation establishes that a team switching languages will ship better software with agents.</p>
+        <p>I’d keep my existing stack and borrow three habits.</p>
+        <p>First, give an agent a quick, repeatable way to produce the smallest example that breaks its change. Second, make access to the outside world visible and easy to substitute in tests. Third, review changes to the definition of success separately from changes to the implementation. An agent that fixes a failing test by quietly relaxing what it checks has made an important product decision.</p>
+        <p>For the file-copy program, I’d start the review with one question. If the disk fills halfway through, what happens to the file that was already there?</p>
+        <p>The answer might change the entire implementation. It takes about ten seconds to ask.</p>
+        <p><em><a href="https://goortani.com/" rel="author">Frank Goortani</a> is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO (<a href="../book/">architect.solutions/book</a>).</em></p>
+
+        <p><a href="../writing/">Back to writing</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frank Goortani</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/frankgoortani/">LinkedIn</a>
+      <a href="https://medium.com/@FrankGoortani">Medium</a>
+      <a href="https://github.com/FrankGoortani">GitHub</a>
+      <a href="mailto:frank@goortani.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </nav>
+  </footer>
+  <script defer src="../assets/js/main.js"></script>
+</body>
+</html>

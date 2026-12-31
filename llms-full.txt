@@ -282,6 +282,14 @@ RSS feed
 
 Essays and field notes on production AI, engineering teams, and the decisions CTOs make.
 
+Field Note
+
+## Blood, Rattle and the bug that passes every check
+
+What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.
+
+Dec 31, 2026
+
 Board Decisions
 
 ## An AI Approval Should Say What Voids It
@@ -1679,6 +1687,88 @@ Sources
 - Burak Oktenli, Your Company Approved An AI System That No Longer Exists, Eurasia Review, August 2026.
 
 - Frank Goortani, Production LLM Systems and What Is a Centaur CTO?
+
+Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
+
+Back to writing
+
+---
+
+# Blood, Rattle and the bug that passes every check
+
+URL: https://architect.solutions/writing/blood-rattle-and-the-bug-that-passes-every-check.html
+
+All writing
+
+# Blood, Rattle and the bug that passes every check
+
+What two experimental programming languages get right about coding agents, and where I’d still want an engineer in the room.
+
+By Frank Goortani · December 31, 2026
+
+Buried in the documentation for Anthropic’s Rattle is a wonderfully uncomfortable observation about a program that copies files.
+
+Imagine you run it. It empties the destination file. Then it hangs forever.
+
+That behaviour is consistent with what the team proved about the program.
+
+The authors point this out themselves. They’re describing a limit of the proof. They haven’t reported that the program actually does this. The distinction matters. A guarantee about the result when a program finishes leaves open the question of whether it ever finishes.
+
+I’d happily spend half an engineering interview on that example. Especially now that the candidate can bring a coding agent.
+
+## Two bets on what agents need
+
+Blood, from Anomaly, the team behind OpenCode, and Rattle, from Anthropic, often get grouped together as languages for AI agents. That description is useful up to a point. Both are general-purpose languages. A person can write either one.
+
+What makes them interesting together is how differently they answer a question every team using coding agents eventually runs into.
+
+Once the agent has made a change, what would convince you to keep it?
+
+Blood makes it cheap to catch the agent being wrong. Rattle lets you ask the agent to establish why a particular claim must be true. Those are complementary bets, and I’d put them to work in different places.
+
+## Blood makes failure cheap enough to use
+
+My favourite example in Blood’s documentation is a pagination bug. A function divides the number of rows by 25 and rounds down. The test asks whether the resulting pages have room for every row.
+
+The test finds a failure at 535 rows. Blood whittles it down to one.
+
+One row. Zero pages.
+
+That’s a very good bug report. You can see the mistake before you’ve opened the implementation. The tool also hands you a command to reproduce it. An agent can run that command, change the function and try again without asking anyone to reconstruct the original failure.
+
+There’s a second design choice I like even more. In Blood, a function can declare that it needs the filesystem or a clock. A test can supply an in-memory filesystem in place of the real one. This is a form of typed effects. It brings a dependency you might otherwise discover several calls down into the function’s signature.
+
+Imagine asking an agent to fix an export that sometimes leaves an empty file. You want it to reproduce a failed write without touching a customer’s directory. Having a standard way to substitute the filesystem makes that investigation easier. It also makes the dependency visible to the person reviewing the change.
+
+Experienced engineers already do versions of this in other languages. Blood’s bet is that the language and tools should make it routine across an entire codebase. That’s particularly appealing when the developer making the next change may have arrived in the repository thirty seconds ago.
+
+The losing move would be to mistake a good test environment for a faithful one. An in-memory filesystem can model exactly the failure you anticipated and omit the messy behaviour that caused the incident. Even Blood’s model checker, which can explore every reachable state in a finite model, can only explore the world you described.
+
+## Rattle asks for a stronger receipt
+
+Consider a line of code that reads an item from a list. What happens if the requested position is past the end?
+
+In Rattle’s vector example, the caller must establish that the index is valid. In return, the accessor guarantees that it gives back the element at that position. The implementation can skip a runtime bounds check because the caller has already discharged that obligation.
+
+Rattle expresses those agreements through requires and ensures, using a proof assistant called AnTT. The compiler handles some routine obligations automatically. More difficult ones take additional proof work. Anthropic’s wager is that increasingly capable models can take on more of that labour.
+
+The payoff gets interesting when you want to replace code that already works. Anthropic demonstrates three implementations of a decompressor against a shared specification. Think about what that buys an engineering team. An agent can try a radically different implementation while the agreement about correct behaviour stays put.
+
+That’s where I’d spend the proof budget. A stable, widely reused component with expensive failure modes can justify considerable work up front. I’d have a much harder time justifying it for a product feature whose intended behaviour changed twice during lunch.
+
+And I’d still read the fine print. Rattle’s formal reasoning starts at the compiler’s intermediate representation. The translation from the source an engineer reads into that representation remains trusted. Beyond that technical boundary sits the much more familiar problem from our file-copy example. Someone has to notice that the agreement left out finishing the job.
+
+## What I’d borrow on Monday
+
+Blood is in early pre-alpha and documents gaps in its ownership checker. Anthropic describes Rattle as an unmaintained research preview. Neither project’s documentation establishes that a team switching languages will ship better software with agents.
+
+I’d keep my existing stack and borrow three habits.
+
+First, give an agent a quick, repeatable way to produce the smallest example that breaks its change. Second, make access to the outside world visible and easy to substitute in tests. Third, review changes to the definition of success separately from changes to the implementation. An agent that fixes a failing test by quietly relaxing what it checks has made an important product decision.
+
+For the file-copy program, I’d start the review with one question. If the disk fills halfway through, what happens to the file that was already there?
+
+The answer might change the entire implementation. It takes about ten seconds to ask.
 
 Frank Goortani is CTO of FasterOutcomes (full-time since June 2025), an AI engineering leader focused on production LLM systems, and is writing The Centaur CTO ( architect.solutions/book).
 
